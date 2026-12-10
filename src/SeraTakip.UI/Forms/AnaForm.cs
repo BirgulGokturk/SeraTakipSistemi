@@ -1,144 +1,240 @@
-using System.Collections;
-using DevExpress.LookAndFeel;
-using DevExpress.XtraBars;
-using DevExpress.XtraBars.Ribbon;
+using DevExpress.Utils.Svg;
+using DevExpress.XtraBars.FluentDesignSystem;
+using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraEditors;
-using DevExpress.XtraGrid;
-using DevExpress.XtraGrid.Columns;
-using DevExpress.XtraGrid.Views.Grid;
 using SeraTakip.Business.Services;
-using SeraTakip.Entities.Concrete;
+using SeraTakip.UI.Moduller;
+using SeraTakip.UI.Tema;
+using static SeraTakip.UI.Tema.Olcek;
 
 namespace SeraTakip.UI.Forms;
 
 /// <summary>
-/// Ana pencere. 1. hafta için kayıtları listeleyen bir iskelet;
-/// ekleme, güncelleme ve silme ekranları 2. haftada eklenecek.
+/// Ana pencere: solda koyu yeşil menü, sağda seçilen ekran, altta durum çubuğu.
+/// Ekranlar ilk açıldıklarında oluşturulur ve sonra saklanır; başka bir ekranda veri değişirse
+/// bir sonraki gösterimde yenilenir.
 /// </summary>
-public partial class AnaForm : RibbonForm
+public partial class AnaForm : FluentDesignForm
 {
-    private Func<IList>? _aktifListeYukleyici;
-    private string _aktifBaslik = string.Empty;
+    private const string UygulamaAdi = "Sera Ekim ve Bakım Takip Sistemi";
+
+    private readonly Dictionary<AccordionControlElement, ModulAnahtari> _menuModulleri;
+    private readonly Dictionary<ModulAnahtari, ModulKontrolu> _moduller = [];
+    private readonly Panel _modulAlani;
+    private readonly LabelControl _bildirimEtiketi;
+    private readonly System.Windows.Forms.Timer _bildirimZamanlayici = new() { Interval = 5000 };
+
+    private ModulKontrolu? _aktifModul;
+    private AccordionControlElement? _aktifMenuOgesi;
 
     public AnaForm()
     {
         InitializeComponent();
-        lblVeritabani.Caption = $"Veritabanı: {VeritabaniServisi.DosyaYolu}";
+
+        _menuModulleri = new()
+        {
+            [aceGostergePaneli] = ModulAnahtari.GostergePaneli,
+            [aceSeralar] = ModulAnahtari.Seralar,
+            [aceEkimler] = ModulAnahtari.Ekimler,
+            [aceHasatlar] = ModulAnahtari.Hasatlar,
+            [aceBakimPlani] = ModulAnahtari.BakimPlani,
+            [aceOrtamOlcumleri] = ModulAnahtari.OrtamOlcumleri,
+            [aceBitkiTurleri] = ModulAnahtari.BitkiTurleri,
+            [aceBakimTurleri] = ModulAnahtari.BakimTurleri,
+            [acePersonel] = ModulAnahtari.Personel,
+            [aceMalzemeler] = ModulAnahtari.Malzemeler
+        };
+
+        components!.Add(_bildirimZamanlayici);
+        IconOptions.SvgImage = Ikonlar.Logo;
+        MenuyuHazirla();
+        (_modulAlani, _bildirimEtiketi) = IcerikAlaniniHazirla();
+        _bildirimZamanlayici.Tick += (_, _) =>
+        {
+            _bildirimZamanlayici.Stop();
+            _bildirimEtiketi.Visible = false;
+        };
+        WindowState = FormWindowState.Maximized;
     }
 
     protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
-        ListeyiGoster("Seralar", () => new KayitServisi<Sera>().Listele());
+        ModulGoster(ModulAnahtari.GostergePaneli);
     }
 
-    private void ListeyiGoster<T>(string baslik, Func<List<T>> yukleyici)
+    // ------------------------------------------------------------------ Menü
+
+    private void MenuyuHazirla()
     {
-        _aktifBaslik = baslik;
-        _aktifListeYukleyici = () => yukleyici();
-        ListeyiYenile();
+        menu.OptionsHamburgerMenu.DisplayMode = AccordionControlDisplayMode.Inline;
+        menu.OptionsMinimizing.NormalWidth = Px(250);
+        menu.Width = Px(250);
+
+        // Koyu yeşil menü, beyaz yazılar; seçili öğe daha açık bir yeşille vurgulanır.
+        var gorunum = menu.Appearance;
+        gorunum.AccordionControl.BackColor = YesilTema.Koyu;
+        gorunum.AccordionControl.Options.UseBackColor = true;
+
+        gorunum.Group.Normal.ForeColor = YesilTema.Acik;
+        gorunum.Group.Normal.Font = new Font("Segoe UI Semibold", 9f);
+        gorunum.Group.Hovered.ForeColor = Color.White;
+        gorunum.Group.Hovered.BackColor = YesilTema.Renk("#256B2A");
+        gorunum.Group.Pressed.ForeColor = Color.White;
+
+        gorunum.Item.Normal.ForeColor = Color.White;
+        gorunum.Item.Normal.Font = new Font("Segoe UI", 10f);
+        gorunum.Item.Hovered.ForeColor = Color.White;
+        gorunum.Item.Hovered.BackColor = YesilTema.Renk("#2B732F");
+        gorunum.Item.Pressed.ForeColor = Color.White;
+        gorunum.Item.Pressed.BackColor = YesilTema.Renk("#3B8C40");
+        gorunum.Item.Pressed.Font = new Font("Segoe UI Semibold", 10f);
+
+        MenuIkonu(aceGostergePaneli, Ikonlar.GostergePaneli);
+        MenuIkonu(aceSeralar, Ikonlar.Sera);
+        MenuIkonu(aceEkimler, Ikonlar.Fide);
+        MenuIkonu(aceHasatlar, Ikonlar.Hasat);
+        MenuIkonu(aceBakimPlani, Ikonlar.BakimPlani);
+        MenuIkonu(aceOrtamOlcumleri, Ikonlar.OrtamOlcumu);
+        MenuIkonu(aceBitkiTurleri, Ikonlar.Yaprak);
+        MenuIkonu(aceBakimTurleri, Ikonlar.BakimTuru);
+        MenuIkonu(acePersonel, Ikonlar.Personel);
+        MenuIkonu(aceMalzemeler, Ikonlar.Malzeme);
+
+        aceGostergePaneli.Hint = "Günün özeti ve bekleyen işler";
+        aceBakimPlani.Hint = "Planlanan, yapılan ve geciken bakımlar";
     }
 
-    private void ListeyiYenile()
+    /// <summary>Menü ikonları koyu zemin üzerinde okunsun diye beyaza boyanır.</summary>
+    private static void MenuIkonu(AccordionControlElement oge, SvgImage ikon) =>
+        oge.ImageOptions.Image = Ikonlar.Resim(ikon, Px(20), Ikonlar.TekRenkPalet(Color.FromArgb(235, 245, 236), YesilTema.Koyu));
+
+    private void menu_ElementClick(object sender, ElementClickEventArgs e)
     {
-        if (_aktifListeYukleyici is null)
+        if (e.Element.Style != ElementStyle.Item || !_menuModulleri.TryGetValue(e.Element, out var anahtar))
             return;
+
+        if (!ModulGoster(anahtar))
+            e.Handled = true;
+    }
+
+    // ------------------------------------------------------------------ İçerik ve durum çubuğu
+
+    private (Panel ModulAlani, LabelControl Bildirim) IcerikAlaniniHazirla()
+    {
+        var modulAlani = new Panel { Dock = DockStyle.Fill, BackColor = YesilTema.Zemin };
+
+        var durumCubugu = new Panel { Dock = DockStyle.Bottom, Height = Px(30), BackColor = YesilTema.Kart, Padding = Bosluk(16, 0, 16, 0) };
+        durumCubugu.Paint += (_, e) =>
+        {
+            using var kalem = new Pen(YesilTema.Cizgi);
+            e.Graphics.DrawLine(kalem, 0, 0, durumCubugu.Width, 0);
+        };
+
+        var veritabani = new LabelControl
+        {
+            Text = $"Veritabanı: SQLite · {System.IO.Path.GetFileName(VeritabaniServisi.DosyaYolu)}",
+            ToolTip = VeritabaniServisi.DosyaYolu,
+            Dock = DockStyle.Left,
+            AutoSizeMode = LabelAutoSizeMode.Horizontal
+        };
+        veritabani.Appearance.ForeColor = YesilTema.SolukYazi;
+        veritabani.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+
+        var kisayollar = new LabelControl
+        {
+            Text = "Kısayollar:  Ctrl+N yeni kayıt  ·  Ctrl+S kaydet  ·  Esc vazgeç  ·  Delete sil  ·  F5 yenile",
+            Dock = DockStyle.Left,
+            AutoSizeMode = LabelAutoSizeMode.Horizontal,
+            Padding = Bosluk(28, 0, 0, 0)
+        };
+        kisayollar.Appearance.ForeColor = YesilTema.SolukYazi;
+        kisayollar.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+
+        var bildirim = new LabelControl
+        {
+            Dock = DockStyle.Right,
+            AutoSizeMode = LabelAutoSizeMode.Horizontal,
+            Visible = false,
+            Padding = Bosluk(12, 0, 12, 0)
+        };
+        bildirim.Appearance.Font = new Font("Segoe UI Semibold", 9.25f);
+        bildirim.Appearance.ForeColor = YesilTema.Basarili;
+        bildirim.Appearance.BackColor = YesilTema.BasariliZemin;
+        bildirim.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Center;
+
+        durumCubugu.Controls.Add(kisayollar);
+        durumCubugu.Controls.Add(veritabani);
+        durumCubugu.Controls.Add(bildirim);
+
+        icerikAlani.Controls.Add(modulAlani);
+        icerikAlani.Controls.Add(durumCubugu);
+        return (modulAlani, bildirim);
+    }
+
+    private void BildirimGoster(string mesaj)
+    {
+        _bildirimEtiketi.Text = "✓  " + mesaj;
+        _bildirimEtiketi.Visible = true;
+        _bildirimZamanlayici.Stop();
+        _bildirimZamanlayici.Start();
+    }
+
+    // ------------------------------------------------------------------ Ekranlar arası geçiş
+
+    /// <summary>
+    /// İstenen ekranı gösterir. Açık ekranda kaydedilmemiş değişiklik varsa ve kullanıcı vazgeçerse false döner.
+    /// </summary>
+    private bool ModulGoster(ModulAnahtari anahtar, string? filtre = null)
+    {
+        _moduller.TryGetValue(anahtar, out var modul);
+        if (_aktifModul is not null && _aktifModul != modul && !_aktifModul.AyrilabilirMi())
+            return false;
 
         try
         {
             UseWaitCursor = true;
-            IList liste = _aktifListeYukleyici();
-
-            gridView.BeginUpdate();
-            try
+            if (modul is null)
             {
-                gridView.Columns.Clear();
-                gridControl.DataSource = liste;
-                gridView.PopulateColumns();
-                KolonlariDuzenle();
-            }
-            finally
-            {
-                gridView.EndUpdate();
+                modul = ModulTanimlari.Olustur(anahtar);
+                modul.Bildirim += (_, mesaj) => BildirimGoster(mesaj);
+                modul.VeriDegisti += (kaynak, _) =>
+                {
+                    foreach (var diger in _moduller.Values.Where(m => m != kaynak))
+                        diger.YenilenmeliMi = true;
+                };
+                modul.GitIstegi += (_, istek) => ModulGoster(istek.Modul, istek.Filtre);
+                modul.Visible = false;
+                _moduller[anahtar] = modul;
+                _modulAlani.Controls.Add(modul);
             }
 
-            gridView.BestFitColumns();
-            Text = $"{_aktifBaslik} – Sera Ekim ve Bakım Takip Sistemi";
-            lblKayitSayisi.Caption = $"{_aktifBaslik}: {liste.Count} kayıt";
+            // Gösterge paneli her açılışta güncel bilgiyi gösterir; diğerleri yalnızca veri değiştiyse yenilenir.
+            if (modul.YenilenmeliMi || anahtar == ModulAnahtari.GostergePaneli)
+                modul.Yenile();
+            if (filtre is not null)
+                modul.FiltreSec(filtre);
+
+            modul.Visible = true;
+            modul.BringToFront();
+            foreach (var diger in _moduller.Values.Where(m => m != modul))
+                diger.Visible = false;
+
+            _aktifModul = modul;
+            _aktifMenuOgesi = _menuModulleri.First(m => m.Value == anahtar).Key;
+            menu.SelectedElement = _aktifMenuOgesi;
+            Text = $"{modul.Baslik} · Sera Takip";
+            return true;
         }
         catch (Exception ex)
         {
-            XtraMessageBox.Show(this, $"Liste yüklenemedi:{Environment.NewLine}{ex.Message}",
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            XtraMessageBox.Show(this, $"Ekran açılamadı:{Environment.NewLine}{ex.Message}", UygulamaAdi,
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return false;
         }
         finally
         {
             UseWaitCursor = false;
         }
     }
-
-    private void KolonlariDuzenle()
-    {
-        foreach (GridColumn kolon in gridView.Columns)
-        {
-            var tip = Nullable.GetUnderlyingType(kolon.ColumnType) ?? kolon.ColumnType;
-
-            // İlişkili nesneler (ör. Sera) ToString() metniyle gösterilir;
-            // sıralama ve filtreleme de bu metne göre yapılır.
-            if (tip.IsClass && tip != typeof(string))
-            {
-                kolon.SortMode = ColumnSortMode.DisplayText;
-                kolon.FilterMode = ColumnFilterMode.DisplayText;
-            }
-
-            if (tip == typeof(DateTime))
-            {
-                kolon.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
-                kolon.DisplayFormat.FormatString = kolon.FieldName.Contains("Zaman") ? "dd.MM.yyyy HH:mm" : "dd.MM.yyyy";
-            }
-        }
-    }
-
-    // Gecikmiş bakımlar ve kritik stoktaki malzemeler kırmızı gösterilir.
-    private void gridView_RowStyle(object sender, RowStyleEventArgs e)
-    {
-        if (e.RowHandle < 0)
-            return;
-
-        var satir = gridView.GetRow(e.RowHandle);
-        if (satir is BakimKaydi { GecikmisMi: true } or Malzeme { StokKritikMi: true })
-        {
-            e.Appearance.ForeColor = DXSkinColors.ForeColors.Critical;
-            e.HighPriority = true;
-        }
-    }
-
-    private void btnSeralar_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Seralar", () => new KayitServisi<Sera>().Listele());
-
-    private void btnBitkiTurleri_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Bitki türleri", () => new KayitServisi<BitkiTuru>().Listele());
-
-    private void btnEkimler_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Ekimler", () => new EkimServisi().Listele());
-
-    private void btnHasatlar_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Hasatlar", () => new HasatServisi().Listele());
-
-    private void btnBakimKayitlari_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Bakım kayıtları", () => new BakimKaydiServisi().Listele());
-
-    private void btnBakimTurleri_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Bakım türleri", () => new KayitServisi<BakimTuru>().Listele());
-
-    private void btnOrtamOlcumleri_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Ortam ölçümleri", () => new OrtamOlcumuServisi().Listele());
-
-    private void btnPersonel_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Personel", () => new KayitServisi<Personel>().Listele());
-
-    private void btnMalzemeler_ItemClick(object sender, ItemClickEventArgs e)
-        => ListeyiGoster("Malzemeler", () => new KayitServisi<Malzeme>().Listele());
-
-    private void btnYenile_ItemClick(object sender, ItemClickEventArgs e) => ListeyiYenile();
 }

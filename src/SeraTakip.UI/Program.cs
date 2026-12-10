@@ -1,7 +1,8 @@
-using DevExpress.LookAndFeel;
+using System.Globalization;
 using DevExpress.XtraEditors;
 using SeraTakip.Business.Services;
 using SeraTakip.UI.Forms;
+using SeraTakip.UI.Tema;
 
 namespace SeraTakip.UI;
 
@@ -11,7 +12,16 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        UserLookAndFeel.Default.SetSkinStyle(SkinStyle.WXI);
+
+        // Tarih, sayı ve para biçimleri her bilgisayarda Türkçe olsun.
+        var turkce = CultureInfo.GetCultureInfo("tr-TR");
+        CultureInfo.DefaultThreadCurrentCulture = turkce;
+        CultureInfo.DefaultThreadCurrentUICulture = turkce;
+        Thread.CurrentThread.CurrentCulture = turkce;
+        Thread.CurrentThread.CurrentUICulture = turkce;
+
+        TurkceMetinler.Uygula();
+        YesilTema.Uygula();
 
         // Yakalanmamış hatalar uygulamayı kapatmasın; kullanıcıya anlaşılır bir mesaj gösterilsin.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);

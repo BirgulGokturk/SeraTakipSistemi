@@ -4,270 +4,196 @@ namespace SeraTakip.UI.Forms
 {
     partial class AnaForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
-            {
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            ribbonControl = new DevExpress.XtraBars.Ribbon.RibbonControl();
-            btnSeralar = new DevExpress.XtraBars.BarButtonItem();
-            btnBitkiTurleri = new DevExpress.XtraBars.BarButtonItem();
-            btnEkimler = new DevExpress.XtraBars.BarButtonItem();
-            btnHasatlar = new DevExpress.XtraBars.BarButtonItem();
-            btnBakimKayitlari = new DevExpress.XtraBars.BarButtonItem();
-            btnBakimTurleri = new DevExpress.XtraBars.BarButtonItem();
-            btnOrtamOlcumleri = new DevExpress.XtraBars.BarButtonItem();
-            btnPersonel = new DevExpress.XtraBars.BarButtonItem();
-            btnMalzemeler = new DevExpress.XtraBars.BarButtonItem();
-            btnYenile = new DevExpress.XtraBars.BarButtonItem();
-            lblKayitSayisi = new DevExpress.XtraBars.BarStaticItem();
-            lblVeritabani = new DevExpress.XtraBars.BarStaticItem();
-            ribbonPageAnaSayfa = new DevExpress.XtraBars.Ribbon.RibbonPage();
-            grpUretim = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            grpBakim = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            grpTanimlar = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            grpIslemler = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
-            gridControl = new DevExpress.XtraGrid.GridControl();
-            gridView = new DevExpress.XtraGrid.Views.Grid.GridView();
-            ((System.ComponentModel.ISupportInitialize)ribbonControl).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridControl).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)gridView).BeginInit();
+            components = new System.ComponentModel.Container();
+            icerikAlani = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer();
+            menu = new DevExpress.XtraBars.Navigation.AccordionControl();
+            aceGostergePaneli = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceUretim = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceSeralar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceEkimler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceHasatlar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceBakim = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceBakimPlani = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceOrtamOlcumleri = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceTanimlar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceBitkiTurleri = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceBakimTurleri = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            acePersonel = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceMalzemeler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            baslikCubugu = new DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl();
+            cubukYoneticisi = new DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager(components);
+            ((System.ComponentModel.ISupportInitialize)menu).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)baslikCubugu).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)cubukYoneticisi).BeginInit();
             SuspendLayout();
             //
-            // ribbonControl
+            // icerikAlani
             //
-            ribbonControl.ExpandCollapseItem.Id = 0;
-            ribbonControl.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl.ExpandCollapseItem, btnSeralar, btnBitkiTurleri, btnEkimler, btnHasatlar, btnBakimKayitlari, btnBakimTurleri, btnOrtamOlcumleri, btnPersonel, btnMalzemeler, btnYenile, lblKayitSayisi, lblVeritabani });
-            ribbonControl.Location = new System.Drawing.Point(0, 0);
-            ribbonControl.MaxItemId = 13;
-            ribbonControl.Name = "ribbonControl";
-            ribbonControl.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageAnaSayfa });
-            ribbonControl.ShowApplicationButton = DevExpress.Utils.DefaultBoolean.False;
-            ribbonControl.Size = new System.Drawing.Size(1200, 158);
-            ribbonControl.StatusBar = ribbonStatusBar;
+            icerikAlani.Dock = System.Windows.Forms.DockStyle.Fill;
+            icerikAlani.Location = new System.Drawing.Point(250, 31);
+            icerikAlani.Name = "icerikAlani";
+            icerikAlani.Size = new System.Drawing.Size(1030, 729);
+            icerikAlani.TabIndex = 0;
             //
-            // btnSeralar
+            // menu
             //
-            btnSeralar.Caption = "Seralar";
-            btnSeralar.Id = 1;
-            btnSeralar.Name = "btnSeralar";
-            btnSeralar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnSeralar.ItemClick += btnSeralar_ItemClick;
+            menu.Dock = System.Windows.Forms.DockStyle.Left;
+            menu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { aceGostergePaneli, aceUretim, aceBakim, aceTanimlar });
+            menu.Location = new System.Drawing.Point(0, 31);
+            menu.Name = "menu";
+            menu.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
+            menu.Size = new System.Drawing.Size(250, 729);
+            menu.TabIndex = 1;
+            menu.ViewType = DevExpress.XtraBars.Navigation.AccordionControlViewType.HamburgerMenu;
+            menu.ElementClick += menu_ElementClick;
             //
-            // btnBitkiTurleri
+            // aceGostergePaneli
             //
-            btnBitkiTurleri.Caption = "Bitki Türleri";
-            btnBitkiTurleri.Id = 2;
-            btnBitkiTurleri.Name = "btnBitkiTurleri";
-            btnBitkiTurleri.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnBitkiTurleri.ItemClick += btnBitkiTurleri_ItemClick;
+            aceGostergePaneli.Name = "aceGostergePaneli";
+            aceGostergePaneli.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceGostergePaneli.Text = "Gösterge paneli";
             //
-            // btnEkimler
+            // aceUretim
             //
-            btnEkimler.Caption = "Ekimler";
-            btnEkimler.Id = 3;
-            btnEkimler.Name = "btnEkimler";
-            btnEkimler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnEkimler.ItemClick += btnEkimler_ItemClick;
+            aceUretim.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { aceSeralar, aceEkimler, aceHasatlar });
+            aceUretim.Expanded = true;
+            aceUretim.Name = "aceUretim";
+            aceUretim.Text = "Üretim";
             //
-            // btnHasatlar
+            // aceSeralar
             //
-            btnHasatlar.Caption = "Hasatlar";
-            btnHasatlar.Id = 4;
-            btnHasatlar.Name = "btnHasatlar";
-            btnHasatlar.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnHasatlar.ItemClick += btnHasatlar_ItemClick;
+            aceSeralar.Name = "aceSeralar";
+            aceSeralar.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceSeralar.Text = "Seralar";
             //
-            // btnBakimKayitlari
+            // aceEkimler
             //
-            btnBakimKayitlari.Caption = "Bakım Kayıtları";
-            btnBakimKayitlari.Id = 5;
-            btnBakimKayitlari.Name = "btnBakimKayitlari";
-            btnBakimKayitlari.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnBakimKayitlari.ItemClick += btnBakimKayitlari_ItemClick;
+            aceEkimler.Name = "aceEkimler";
+            aceEkimler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceEkimler.Text = "Ekimler";
             //
-            // btnBakimTurleri
+            // aceHasatlar
             //
-            btnBakimTurleri.Caption = "Bakım Türleri";
-            btnBakimTurleri.Id = 6;
-            btnBakimTurleri.Name = "btnBakimTurleri";
-            btnBakimTurleri.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnBakimTurleri.ItemClick += btnBakimTurleri_ItemClick;
+            aceHasatlar.Name = "aceHasatlar";
+            aceHasatlar.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceHasatlar.Text = "Hasatlar";
             //
-            // btnOrtamOlcumleri
+            // aceBakim
             //
-            btnOrtamOlcumleri.Caption = "Ortam Ölçümleri";
-            btnOrtamOlcumleri.Id = 7;
-            btnOrtamOlcumleri.Name = "btnOrtamOlcumleri";
-            btnOrtamOlcumleri.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnOrtamOlcumleri.ItemClick += btnOrtamOlcumleri_ItemClick;
+            aceBakim.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { aceBakimPlani, aceOrtamOlcumleri });
+            aceBakim.Expanded = true;
+            aceBakim.Name = "aceBakim";
+            aceBakim.Text = "Bakım ve ortam";
             //
-            // btnPersonel
+            // aceBakimPlani
             //
-            btnPersonel.Caption = "Personel";
-            btnPersonel.Id = 8;
-            btnPersonel.Name = "btnPersonel";
-            btnPersonel.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnPersonel.ItemClick += btnPersonel_ItemClick;
+            aceBakimPlani.Name = "aceBakimPlani";
+            aceBakimPlani.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceBakimPlani.Text = "Bakım planı";
             //
-            // btnMalzemeler
+            // aceOrtamOlcumleri
             //
-            btnMalzemeler.Caption = "Malzemeler";
-            btnMalzemeler.Id = 9;
-            btnMalzemeler.Name = "btnMalzemeler";
-            btnMalzemeler.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnMalzemeler.ItemClick += btnMalzemeler_ItemClick;
+            aceOrtamOlcumleri.Name = "aceOrtamOlcumleri";
+            aceOrtamOlcumleri.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceOrtamOlcumleri.Text = "Ortam ölçümleri";
             //
-            // btnYenile
+            // aceTanimlar
             //
-            btnYenile.Caption = "Yenile";
-            btnYenile.Id = 10;
-            btnYenile.Name = "btnYenile";
-            btnYenile.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnYenile.ItemClick += btnYenile_ItemClick;
+            aceTanimlar.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { aceBitkiTurleri, aceBakimTurleri, acePersonel, aceMalzemeler });
+            aceTanimlar.Expanded = true;
+            aceTanimlar.Name = "aceTanimlar";
+            aceTanimlar.Text = "Tanımlar";
             //
-            // lblKayitSayisi
+            // aceBitkiTurleri
             //
-            lblKayitSayisi.Caption = "Hazır";
-            lblKayitSayisi.Id = 11;
-            lblKayitSayisi.Name = "lblKayitSayisi";
+            aceBitkiTurleri.Name = "aceBitkiTurleri";
+            aceBitkiTurleri.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceBitkiTurleri.Text = "Bitki türleri";
             //
-            // lblVeritabani
+            // aceBakimTurleri
             //
-            lblVeritabani.Caption = "Veritabanı";
-            lblVeritabani.Id = 12;
-            lblVeritabani.Name = "lblVeritabani";
+            aceBakimTurleri.Name = "aceBakimTurleri";
+            aceBakimTurleri.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceBakimTurleri.Text = "Bakım türleri";
             //
-            // ribbonPageAnaSayfa
+            // acePersonel
             //
-            ribbonPageAnaSayfa.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { grpUretim, grpBakim, grpTanimlar, grpIslemler });
-            ribbonPageAnaSayfa.Name = "ribbonPageAnaSayfa";
-            ribbonPageAnaSayfa.Text = "Ana Sayfa";
+            acePersonel.Name = "acePersonel";
+            acePersonel.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            acePersonel.Text = "Personel";
             //
-            // grpUretim
+            // aceMalzemeler
             //
-            grpUretim.ItemLinks.Add(btnSeralar);
-            grpUretim.ItemLinks.Add(btnBitkiTurleri);
-            grpUretim.ItemLinks.Add(btnEkimler);
-            grpUretim.ItemLinks.Add(btnHasatlar);
-            grpUretim.Name = "grpUretim";
-            grpUretim.Text = "Üretim";
+            aceMalzemeler.Name = "aceMalzemeler";
+            aceMalzemeler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceMalzemeler.Text = "Malzemeler";
             //
-            // grpBakim
+            // baslikCubugu
             //
-            grpBakim.ItemLinks.Add(btnBakimKayitlari);
-            grpBakim.ItemLinks.Add(btnBakimTurleri);
-            grpBakim.ItemLinks.Add(btnOrtamOlcumleri);
-            grpBakim.Name = "grpBakim";
-            grpBakim.Text = "Bakım ve Ortam";
+            baslikCubugu.FluentDesignForm = this;
+            baslikCubugu.Location = new System.Drawing.Point(0, 0);
+            baslikCubugu.Manager = cubukYoneticisi;
+            baslikCubugu.Name = "baslikCubugu";
+            baslikCubugu.Size = new System.Drawing.Size(1280, 31);
+            baslikCubugu.TabIndex = 2;
+            baslikCubugu.TabStop = false;
             //
-            // grpTanimlar
+            // cubukYoneticisi
             //
-            grpTanimlar.ItemLinks.Add(btnPersonel);
-            grpTanimlar.ItemLinks.Add(btnMalzemeler);
-            grpTanimlar.Name = "grpTanimlar";
-            grpTanimlar.Text = "Tanımlar";
-            //
-            // grpIslemler
-            //
-            grpIslemler.ItemLinks.Add(btnYenile);
-            grpIslemler.Name = "grpIslemler";
-            grpIslemler.Text = "İşlemler";
-            //
-            // ribbonStatusBar
-            //
-            ribbonStatusBar.ItemLinks.Add(lblKayitSayisi);
-            ribbonStatusBar.ItemLinks.Add(lblVeritabani);
-            ribbonStatusBar.Location = new System.Drawing.Point(0, 726);
-            ribbonStatusBar.Name = "ribbonStatusBar";
-            ribbonStatusBar.Ribbon = ribbonControl;
-            ribbonStatusBar.Size = new System.Drawing.Size(1200, 24);
-            //
-            // gridControl
-            //
-            gridControl.Dock = System.Windows.Forms.DockStyle.Fill;
-            gridControl.Location = new System.Drawing.Point(0, 158);
-            gridControl.MainView = gridView;
-            gridControl.MenuManager = ribbonControl;
-            gridControl.Name = "gridControl";
-            gridControl.Size = new System.Drawing.Size(1200, 568);
-            gridControl.TabIndex = 2;
-            gridControl.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView });
-            //
-            // gridView
-            //
-            gridView.GridControl = gridControl;
-            gridView.Name = "gridView";
-            gridView.OptionsBehavior.Editable = false;
-            gridView.OptionsFind.AlwaysVisible = true;
-            gridView.OptionsView.ColumnAutoWidth = false;
-            gridView.OptionsView.ShowAutoFilterRow = true;
-            gridView.RowStyle += gridView_RowStyle;
+            cubukYoneticisi.Form = this;
             //
             // AnaForm
             //
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1200, 750);
-            Controls.Add(gridControl);
-            Controls.Add(ribbonStatusBar);
-            Controls.Add(ribbonControl);
+            AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            ClientSize = new System.Drawing.Size(1280, 760);
+            ControlContainer = icerikAlani;
+            Controls.Add(icerikAlani);
+            Controls.Add(menu);
+            Controls.Add(baslikCubugu);
+            FluentDesignFormControl = baslikCubugu;
+            MinimumSize = new System.Drawing.Size(1100, 680);
             Name = "AnaForm";
-            Ribbon = ribbonControl;
+            NavigationControl = menu;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            StatusBar = ribbonStatusBar;
             Text = "Sera Ekim ve Bakım Takip Sistemi";
-            ((System.ComponentModel.ISupportInitialize)ribbonControl).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridControl).EndInit();
-            ((System.ComponentModel.ISupportInitialize)gridView).EndInit();
+            ((System.ComponentModel.ISupportInitialize)menu).EndInit();
+            ((System.ComponentModel.ISupportInitialize)baslikCubugu).EndInit();
+            ((System.ComponentModel.ISupportInitialize)cubukYoneticisi).EndInit();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl;
-        private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPageAnaSayfa;
-        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpUretim;
-        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpBakim;
-        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpTanimlar;
-        private DevExpress.XtraBars.Ribbon.RibbonPageGroup grpIslemler;
-        private DevExpress.XtraBars.Ribbon.RibbonStatusBar ribbonStatusBar;
-        private DevExpress.XtraBars.BarButtonItem btnSeralar;
-        private DevExpress.XtraBars.BarButtonItem btnBitkiTurleri;
-        private DevExpress.XtraBars.BarButtonItem btnEkimler;
-        private DevExpress.XtraBars.BarButtonItem btnHasatlar;
-        private DevExpress.XtraBars.BarButtonItem btnBakimKayitlari;
-        private DevExpress.XtraBars.BarButtonItem btnBakimTurleri;
-        private DevExpress.XtraBars.BarButtonItem btnOrtamOlcumleri;
-        private DevExpress.XtraBars.BarButtonItem btnPersonel;
-        private DevExpress.XtraBars.BarButtonItem btnMalzemeler;
-        private DevExpress.XtraBars.BarButtonItem btnYenile;
-        private DevExpress.XtraBars.BarStaticItem lblKayitSayisi;
-        private DevExpress.XtraBars.BarStaticItem lblVeritabani;
-        private DevExpress.XtraGrid.GridControl gridControl;
-        private DevExpress.XtraGrid.Views.Grid.GridView gridView;
+        private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormContainer icerikAlani;
+        private DevExpress.XtraBars.Navigation.AccordionControl menu;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceGostergePaneli;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceUretim;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceSeralar;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceEkimler;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceHasatlar;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceBakim;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceBakimPlani;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceOrtamOlcumleri;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceTanimlar;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceBitkiTurleri;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceBakimTurleri;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement acePersonel;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceMalzemeler;
+        private DevExpress.XtraBars.FluentDesignSystem.FluentDesignFormControl baslikCubugu;
+        private DevExpress.XtraBars.FluentDesignSystem.FluentFormDefaultManager cubukYoneticisi;
     }
 }
