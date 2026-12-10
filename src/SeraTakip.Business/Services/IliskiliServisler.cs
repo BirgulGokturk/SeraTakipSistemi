@@ -63,6 +63,20 @@ public class BakimKaydiServisi : KayitServisi<BakimKaydi>
 
         Kaydet(kayit);
     }
+
+    /// <summary>
+    /// Bakımın planlanan tarihini değiştirir (ör. takvimde sürükleyip bırakınca).
+    /// </summary>
+    /// <exception cref="IsKuraliException">Yapılmış ya da iptal edilmiş bir bakım taşınmak istendiğinde.</exception>
+    public void TarihiDegistir(int id, DateTime yeniTarih)
+    {
+        var kayit = Getir(id) ?? throw new IsKuraliException("Bakım kaydı bulunamadı; silinmiş olabilir.");
+        if (kayit.Durum != BakimDurumu.Planlandi)
+            throw new IsKuraliException("Yalnızca planlanmış (henüz yapılmamış) bakımların tarihi değiştirilebilir.");
+
+        kayit.PlanlananTarih = yeniTarih.Date;
+        Kaydet(kayit);
+    }
 }
 
 public class OrtamOlcumuServisi : KayitServisi<OrtamOlcumu>

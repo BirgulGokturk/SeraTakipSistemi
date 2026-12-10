@@ -21,6 +21,7 @@ internal static class ModulTanimlari
         ModulAnahtari.Ekimler => new KayitModulu<Ekim>(Ekimler()),
         ModulAnahtari.Hasatlar => new KayitModulu<Hasat>(Hasatlar()),
         ModulAnahtari.BakimPlani => new KayitModulu<BakimKaydi>(BakimPlani()),
+        ModulAnahtari.BakimTakvimi => new BakimTakvimi(),
         ModulAnahtari.OrtamOlcumleri => new KayitModulu<OrtamOlcumu>(OrtamOlcumleri()),
         ModulAnahtari.BitkiTurleri => new KayitModulu<BitkiTuru>(BitkiTurleri()),
         ModulAnahtari.BakimTurleri => new KayitModulu<BakimTuru>(BakimTurleri()),
@@ -193,7 +194,8 @@ internal static class ModulTanimlari
             new TarihAlani("YapilmaTarihi", "Yapıldığı tarih", "Uygulama") { BosOlabilir = true, YaninaEkle = true },
             new IliskiAlani("MalzemeId", "Kullanılan malzeme", "Uygulama", MalzemeSecenekleri) { BosOlabilir = true },
             new SayiAlani("KullanilanMiktar", "Miktar", "Uygulama", 0, 100_000, 2) { BosOlabilir = true, YaninaEkle = true },
-            new NotAlani("Aciklama", "Açıklama", "Açıklama", 500) { Ornek = "Yapılan işle ilgili notlar..." }
+            // Ayrı grup yerine "Uygulama" içinde, alçak bir kutu: form dizüstü ekranlarda da kaydırmadan sığsın.
+            new NotAlani("Aciklama", "Açıklama", "Uygulama", 500) { Ornek = "Yapılan işle ilgili notlar...", KutuYuksekligi = 52 }
         ],
         Filtreler =
         [

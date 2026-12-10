@@ -141,8 +141,7 @@ internal sealed class KayitModulu<T> : ModulKontrolu where T : BaseEntity, new()
 
         _formKarti.Icerik.Controls.Add(_form);
         _formKarti.Icerik.Controls.Add(_hataAlani);
-        if (tanim.EkIslemler.Count > 0)
-            _formKarti.Icerik.Controls.Add(EkIslemleriOlustur());
+        EkIslemleriEkle();
         _formKarti.Icerik.Controls.Add(altAlan);
 
         var formKabi = new Panel { Dock = DockStyle.Right, Width = Px(420), Padding = Bosluk(14, 0, 0, 0), BackColor = YesilTema.Zemin };
@@ -186,6 +185,20 @@ internal sealed class KayitModulu<T> : ModulKontrolu where T : BaseEntity, new()
     }
 
     public override bool AyrilabilirMi() => DegisiklikleriSor();
+
+    public override void KaydaGit(int kayitId) => VeriyiYukle(kayitId);
+
+    public override void YeniKayitBaslat(IReadOnlyDictionary<string, object?> degerler)
+    {
+        YeniKayit();
+        if (_duzenlenen is not { Id: 0 } yeni)
+            return;
+
+        foreach (var (ozellik, deger) in degerler)
+            typeof(T).GetProperty(ozellik)?.SetValue(yeni, deger);
+        FormuDoldur(yeni);
+        DurumuGuncelle();
+    }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
     {
@@ -432,6 +445,9 @@ internal sealed class KayitModulu<T> : ModulKontrolu where T : BaseEntity, new()
                     grup.GroupStyle = GroupStyle.Title;
                     grup.AppearanceGroup.Font = new Font("Segoe UI Semibold", 10f);
                     grup.AppearanceGroup.ForeColor = YesilTema.Ana;
+                    // Temanın varsayılan grup boşlukları dizüstü ekranlarda formu kaydırmaya zorluyordu.
+                    grup.Padding = new DevExpress.XtraLayout.Utils.Padding(Px(4), Px(4), Px(2), Px(4));
+                    grup.Spacing = new DevExpress.XtraLayout.Utils.Padding(0);
                     onceki = null;
                 }
 
@@ -484,28 +500,20 @@ internal sealed class KayitModulu<T> : ModulKontrolu where T : BaseEntity, new()
         return form;
     }
 
-    private Panel EkIslemleriOlustur()
+    /// <summary>
+    /// Kayda özel işlemler (ör. "Yapıldı olarak işaretle") form kartının başlığına konur;
+    /// böylece formun yüksekliğinden yer yemez ve gösterge panelindeki kartlarla aynı düzende durur.
+    /// </summary>
+    private void EkIslemleriEkle()
     {
-        var alan = new Panel { Dock = DockStyle.Bottom, BackColor = YesilTema.Kart, Padding = Bosluk(0, 10, 0, 0) };
-
-        // Dock=Top ile eklenenler ters sırada üst üste dizilir; bu yüzden sondan başa eklenir.
-        foreach (var islem in _tanim.EkIslemler.Reverse())
+        foreach (var islem in _tanim.EkIslemler)
         {
             var dugme = Dugmeler.Olustur(islem.Metin, islem.Ikon);
-            dugme.Dock = DockStyle.Top;
+            dugme.Margin = Bosluk(8, 0, 0, 0);
             dugme.Click += (_, _) => EkIslemCalistir(islem);
-            _ekIslemler.Insert(0, (islem, dugme));
-            alan.Controls.Add(dugme);
-            alan.Controls.Add(new Panel { Dock = DockStyle.Top, Height = Px(6), BackColor = YesilTema.Kart });
+            _ekIslemler.Add((islem, dugme));
+            _formKarti.SagAlan!.Controls.Add(dugme);
         }
-
-        var baslik = new LabelControl { Text = "Hızlı işlemler", Dock = DockStyle.Top, AutoSizeMode = LabelAutoSizeMode.Vertical };
-        baslik.Appearance.Font = new Font("Segoe UI Semibold", 10f);
-        baslik.Appearance.ForeColor = YesilTema.Ana;
-        alan.Controls.Add(baslik);
-
-        alan.Height = Px(10) + Px(24) + _tanim.EkIslemler.Count * Px(42);
-        return alan;
     }
 
     private void KaydiGoster(T? satir)
@@ -640,7 +648,10 @@ internal sealed class KayitModulu<T> : ModulKontrolu where T : BaseEntity, new()
 
         var secili = SeciliSatir;
         foreach (var (islem, dugme) in _ekIslemler)
-            dugme.Enabled = !yeni && !_degisti && secili is not null && islem.UygunMu(secili);
+        {
+            dugme.Visible = kayitVar && !yeni;
+            dugme.Enabled = !_degisti && secili is not null && islem.UygunMu(secili);
+        }
     }
 
     // ------------------------------------------------------------------ İşlemler

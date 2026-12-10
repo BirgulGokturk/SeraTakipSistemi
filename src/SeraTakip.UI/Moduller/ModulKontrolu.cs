@@ -10,10 +10,12 @@ namespace SeraTakip.UI.Moduller;
 internal enum ModulAnahtari
 {
     GostergePaneli,
+    Raporlar,
     Seralar,
     Ekimler,
     Hasatlar,
     BakimPlani,
+    BakimTakvimi,
     OrtamOlcumleri,
     BitkiTurleri,
     BakimTurleri,
@@ -21,12 +23,22 @@ internal enum ModulAnahtari
     Malzemeler
 }
 
-internal sealed class GitIstegiEventArgs(ModulAnahtari modul, string? filtre) : EventArgs
+internal sealed class GitIstegiEventArgs(
+    ModulAnahtari modul,
+    string? filtre,
+    int? kayitId = null,
+    IReadOnlyDictionary<string, object?>? yeniKayitDegerleri = null) : EventArgs
 {
     public ModulAnahtari Modul { get; } = modul;
 
     /// <summary>Açılan ekranda seçilecek hızlı filtrenin adı (ör. "Geciken").</summary>
     public string? Filtre { get; } = filtre;
+
+    /// <summary>Açılan ekranda seçilecek kayıt.</summary>
+    public int? KayitId { get; } = kayitId;
+
+    /// <summary>Verilirse yeni kayıt formu bu değerlerle (özellik adı → değer) doldurulmuş olarak açılır.</summary>
+    public IReadOnlyDictionary<string, object?>? YeniKayitDegerleri { get; } = yeniKayitDegerleri;
 }
 
 /// <summary>
@@ -110,6 +122,16 @@ internal abstract class ModulKontrolu : XtraUserControl
     /// <summary>Kaydedilmemiş değişiklik varsa kullanıcıya sorar; ekrandan çıkılabilecekse true döner.</summary>
     public virtual bool AyrilabilirMi() => true;
 
+    /// <summary>Belirtilen kaydı ekranda seçer (destekleyen ekranlarda).</summary>
+    public virtual void KaydaGit(int kayitId)
+    {
+    }
+
+    /// <summary>Yeni kayıt formunu verilen değerlerle doldurulmuş olarak açar (destekleyen ekranlarda).</summary>
+    public virtual void YeniKayitBaslat(IReadOnlyDictionary<string, object?> degerler)
+    {
+    }
+
     // Not: WinForms yerleşimi sondan eklenen kontrolü önce yerleştirir.
     // Başlık hep en üstte, içerik (Fill) hep en son yerleşsin diye sıraları ayarlanır.
 
@@ -133,7 +155,9 @@ internal abstract class ModulKontrolu : XtraUserControl
 
     protected void VeriDegistiBildir() => VeriDegisti?.Invoke(this, EventArgs.Empty);
 
-    protected void GitIste(ModulAnahtari modul, string? filtre = null) => GitIstegi?.Invoke(this, new GitIstegiEventArgs(modul, filtre));
+    protected void GitIste(ModulAnahtari modul, string? filtre = null, int? kayitId = null,
+        IReadOnlyDictionary<string, object?>? yeniKayitDegerleri = null) =>
+        GitIstegi?.Invoke(this, new GitIstegiEventArgs(modul, filtre, kayitId, yeniKayitDegerleri));
 
     /// <summary>Beklenmeyen hataları kullanıcıya anlaşılır biçimde gösterir.</summary>
     protected void HataGoster(string baslik, Exception ex) =>

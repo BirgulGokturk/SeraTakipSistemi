@@ -33,6 +33,12 @@ internal static class Ikonlar
     public static SvgImage Sicaklik => Hazir("icon%20builder/weather_temperature");
     public static SvgImage Nem => Hazir("icon%20builder/weather_humidity");
     public static SvgImage Takvim => Hazir("outlook%20inspired/today");
+    public static SvgImage Rapor => Hazir("business%20objects/bo_report");
+    public static SvgImage Pdf => Hazir("export/exporttopdf");
+    public static SvgImage Grafik => Hazir("icon%20builder/business_piechart");
+    public static SvgImage Onceki => Hazir("arrows/prev");
+    public static SvgImage Sonraki => Hazir("arrows/next");
+    public static SvgImage Ac => Hazir("icon%20builder/actions_arrow2right");
 
     // Seraya özgü çizimler (32x32)
     public static SvgImage Sera => Ozel(nameof(Sera), """

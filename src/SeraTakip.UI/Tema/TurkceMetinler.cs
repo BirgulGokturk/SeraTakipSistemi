@@ -1,5 +1,6 @@
 using DevExpress.XtraEditors.Controls;
 using DevExpress.XtraGrid.Localization;
+using DevExpress.XtraScheduler.Localization;
 
 namespace SeraTakip.UI.Tema;
 
@@ -12,6 +13,23 @@ internal static class TurkceMetinler
     {
         Localizer.Active = new EditorMetinleri();
         GridLocalizer.Active = new TabloMetinleri();
+        SchedulerLocalizer.Active = new TakvimMetinleri();
+    }
+
+    private sealed class TakvimMetinleri : SchedulerLocalizer
+    {
+        public override string GetLocalizedString(SchedulerStringId id) => id switch
+        {
+            SchedulerStringId.Caption_AllDay => "Tüm gün",
+            SchedulerStringId.FlyoutCaption_Start => "Tarih:",
+            SchedulerStringId.FlyoutCaption_End => "Bitiş:",
+            SchedulerStringId.FlyoutCaption_Location => "Sera:",
+            SchedulerStringId.FlyoutCaption_Reminder => "Hatırlatma:",
+            SchedulerStringId.PrintMoreItemsMsg => "Diğer kayıtlar...",
+            SchedulerStringId.DateNavigationBarCaption_Today => "Bugün",
+            SchedulerStringId.MenuCmd_GotoToday => "Bugüne git",
+            _ => base.GetLocalizedString(id)
+        };
     }
 
     private sealed class EditorMetinleri : Localizer

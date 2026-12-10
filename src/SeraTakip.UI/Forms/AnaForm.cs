@@ -34,10 +34,12 @@ public partial class AnaForm : FluentDesignForm
         _menuModulleri = new()
         {
             [aceGostergePaneli] = ModulAnahtari.GostergePaneli,
+            [aceRaporlar] = ModulAnahtari.Raporlar,
             [aceSeralar] = ModulAnahtari.Seralar,
             [aceEkimler] = ModulAnahtari.Ekimler,
             [aceHasatlar] = ModulAnahtari.Hasatlar,
             [aceBakimPlani] = ModulAnahtari.BakimPlani,
+            [aceBakimTakvimi] = ModulAnahtari.BakimTakvimi,
             [aceOrtamOlcumleri] = ModulAnahtari.OrtamOlcumleri,
             [aceBitkiTurleri] = ModulAnahtari.BitkiTurleri,
             [aceBakimTurleri] = ModulAnahtari.BakimTurleri,
@@ -91,10 +93,12 @@ public partial class AnaForm : FluentDesignForm
         gorunum.Item.Pressed.Font = new Font("Segoe UI Semibold", 10f);
 
         MenuIkonu(aceGostergePaneli, Ikonlar.GostergePaneli);
+        MenuIkonu(aceRaporlar, Ikonlar.Rapor);
         MenuIkonu(aceSeralar, Ikonlar.Sera);
         MenuIkonu(aceEkimler, Ikonlar.Fide);
         MenuIkonu(aceHasatlar, Ikonlar.Hasat);
         MenuIkonu(aceBakimPlani, Ikonlar.BakimPlani);
+        MenuIkonu(aceBakimTakvimi, Ikonlar.Takvim);
         MenuIkonu(aceOrtamOlcumleri, Ikonlar.OrtamOlcumu);
         MenuIkonu(aceBitkiTurleri, Ikonlar.Yaprak);
         MenuIkonu(aceBakimTurleri, Ikonlar.BakimTuru);
@@ -103,6 +107,8 @@ public partial class AnaForm : FluentDesignForm
 
         aceGostergePaneli.Hint = "Günün özeti ve bekleyen işler";
         aceBakimPlani.Hint = "Planlanan, yapılan ve geciken bakımlar";
+        aceBakimTakvimi.Hint = "Bakımları ay ya da hafta görünümünde görün, sürükleyerek taşıyın";
+        aceRaporlar.Hint = "Grafikler, yazdırılabilir raporlar ve PDF";
     }
 
     /// <summary>Menü ikonları koyu zemin üzerinde okunsun diye beyaza boyanır.</summary>
@@ -185,7 +191,8 @@ public partial class AnaForm : FluentDesignForm
     /// <summary>
     /// İstenen ekranı gösterir. Açık ekranda kaydedilmemiş değişiklik varsa ve kullanıcı vazgeçerse false döner.
     /// </summary>
-    private bool ModulGoster(ModulAnahtari anahtar, string? filtre = null)
+    private bool ModulGoster(ModulAnahtari anahtar, string? filtre = null, int? kayitId = null,
+        IReadOnlyDictionary<string, object?>? yeniKayitDegerleri = null)
     {
         _moduller.TryGetValue(anahtar, out var modul);
         if (_aktifModul is not null && _aktifModul != modul && !_aktifModul.AyrilabilirMi())
@@ -203,7 +210,7 @@ public partial class AnaForm : FluentDesignForm
                     foreach (var diger in _moduller.Values.Where(m => m != kaynak))
                         diger.YenilenmeliMi = true;
                 };
-                modul.GitIstegi += (_, istek) => ModulGoster(istek.Modul, istek.Filtre);
+                modul.GitIstegi += (_, istek) => ModulGoster(istek.Modul, istek.Filtre, istek.KayitId, istek.YeniKayitDegerleri);
                 modul.Visible = false;
                 _moduller[anahtar] = modul;
                 _modulAlani.Controls.Add(modul);
@@ -224,6 +231,12 @@ public partial class AnaForm : FluentDesignForm
             _aktifMenuOgesi = _menuModulleri.First(m => m.Value == anahtar).Key;
             menu.SelectedElement = _aktifMenuOgesi;
             Text = $"{modul.Baslik} · Sera Takip";
+
+            // Kayıt seçme ve yeni kayıt açma, ekran göründükten sonra yapılır (odak ancak görünen kontrole verilebilir).
+            if (kayitId is int id)
+                modul.KaydaGit(id);
+            if (yeniKayitDegerleri is not null)
+                modul.YeniKayitBaslat(yeniKayitDegerleri);
             return true;
         }
         catch (Exception ex)
