@@ -17,6 +17,7 @@ internal static class ModulTanimlari
     public static ModulKontrolu Olustur(ModulAnahtari anahtar) => anahtar switch
     {
         ModulAnahtari.GostergePaneli => new GostergePaneli(),
+        ModulAnahtari.Raporlar => new Raporlar(),
         ModulAnahtari.Seralar => new KayitModulu<Sera>(Seralar()),
         ModulAnahtari.Ekimler => new KayitModulu<Ekim>(Ekimler()),
         ModulAnahtari.Hasatlar => new KayitModulu<Hasat>(Hasatlar()),

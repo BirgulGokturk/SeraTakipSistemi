@@ -15,8 +15,9 @@ Seraların, ekimlerin, bakım işlemlerinin (sulama, gübreleme, ilaçlama, buda
 - [x] Kaydedilmemiş değişiklik uyarısı, form içinde hata mesajları, klavye kısayolları (Ctrl+N, Ctrl+S, Esc, Delete, F5)
 - [x] Gecikmiş bakımların, kritik stokların ve uygun olmayan ortam koşullarının renkli etiketlerle vurgulanması
 - [x] Excel'e aktarma ve yazdırma önizlemesi
-- [ ] Bakım takvimi (SchedulerControl)
-- [ ] Raporlar (XtraReports) ve PDF'e aktarma
+- [x] Bakım takvimi (SchedulerControl): aylık / haftalık / liste görünümü, sürükle-bırak ile tarih değiştirme, takvimden bakım planlama ve "yapıldı" işaretleme
+- [x] Raporlar ve analiz: dönem seçimi, hasat ve bakım durumu grafikleri, özet göstergeler
+- [x] Yazdırılabilir raporlar (XtraReports): bakım, hasat ve stok raporu; önizleme, yazdırma, PDF olarak kaydetme
 - [ ] Yapay zeka destekli "Sera Asistanı"
 
 ## Kullanılan teknolojiler
@@ -57,7 +58,8 @@ SeraTakip.slnx
     └── SeraTakip.UI           DevExpress WinForms arayüzü
         ├── Tema               Yeşil renk paleti, ikonlar, Türkçe DevExpress metinleri
         ├── Kontroller         Kart, özet kutucuğu, tablo ve düğme yardımcıları
-        └── Moduller           Gösterge paneli ve tanımdan üretilen liste + form ekranları
+        ├── Moduller           Gösterge paneli, bakım takvimi, raporlar ve tanımdan üretilen liste + form ekranları
+        └── Yazdirma           Ortak rapor şablonu (XtraReport) ve rapor tanımları
 ```
 
 Bağımlılık yönü: **UI → Business → DataAccess → Entities**. Arayüz veritabanına doğrudan erişmez.
@@ -92,6 +94,8 @@ Migration'lar uygulama açılırken otomatik uygulanır.
 | Soyut sınıf (arayüzde) | `ModulKontrolu` her ekranın ortak başlığını ve olaylarını sağlar; `Yenile()` her ekranda ayrı yazılır |
 | Çok biçimlilik (arayüzde) | `AlanTanimi` → `MetinAlani`, `SayiAlani`, `TarihAlani`, `IliskiAlani`, `SecimAlani<TEnum>`…; form her alanın kendi editörünü oluşturur |
 | Generic arayüz bileşeni | `KayitModulu<T>` + `ModulTanimi<T>`: 9 tablonun liste/form ekranı tek bir sınıftan, tanımlara göre üretilir |
+| Kalıtım (raporlarda) | `TabloRaporu : XtraReport` tek bir şablondur; bakım, hasat ve stok raporları `RaporTanimlari` içinde yalnızca sütun ve gruplama tanımlarıyla üretilir |
+| Kayıt türleri (record) | `RaporDonemi`, `HasatKaydi`, `BakimDurumSatiri`, `RaporSutunu`: değişmez veri taşıyıcıları |
 | Olaylar (event) | `ModulKontrolu.Bildirim`, `VeriDegisti`, `GitIstegi`: ekranlar birbirini bilmeden ana pencere üzerinden haberleşir |
 
 ## Yapay zeka kullanımı

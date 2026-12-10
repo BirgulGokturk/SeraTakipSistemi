@@ -40,10 +40,16 @@ internal static class YesilTema
     public static readonly Color Pasif = Renk("#6F786F");
     public static readonly Color PasifZemin = Renk("#ECEFEC");
 
-    /// <summary>Grafik serileri için birbirinden ayrışan, temaya uygun renkler.</summary>
+    /// <summary>
+    /// Grafik serileri (seralar, bitkiler...) için kategorik renkler. Sıra sabittir ve bu sırayla
+    /// renk körlüğü (protan/deutan/tritan) ve normal görüş ayrışma denetimlerinden geçmiştir;
+    /// sıra değiştirilirse yeniden denetlenmelidir. Yeşil tonlar birbirine çok yakın olduğu için
+    /// tema yeşilleri yerine ayrışan tonlar seçildi.
+    /// </summary>
     public static readonly Color[] GrafikRenkleri =
     [
-        Renk("#2E7D32"), Renk("#00897B"), Renk("#F9A825"), Renk("#8D6E63"), Renk("#7CB342"), Renk("#5C6BC0")
+        Renk("#257DE0"), Renk("#F47230"), Renk("#00B894"), Renk("#F2A600"),
+        Renk("#EE7FAC"), Renk("#008A17"), Renk("#6A4CE2"), Renk("#EC4647")
     ];
 
     public static void Uygula()
