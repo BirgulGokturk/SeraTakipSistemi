@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SeraTakip.Business/SeraTakip.Business.csproj" />
+    <Project Path="src/SeraTakip.DataAccess/SeraTakip.DataAccess.csproj" />
+    <Project Path="src/SeraTakip.Entities/SeraTakip.Entities.csproj" />
+    <Project Path="src/SeraTakip.UI/SeraTakip.UI.csproj" />
+  </Folder>
+</Solution>
