@@ -3,7 +3,7 @@
 Nesne Tabanlı Programlama dersi dönem projesi.
 Seraların, ekimlerin, bakım işlemlerinin (sulama, gübreleme, ilaçlama, budama), ortam ölçümlerinin ve hasatların takibi için geliştirilen Windows masaüstü uygulaması.
 
-**Hazırlayan:** _Ad Soyad – Öğrenci No_
+**Hazırlayan:** Birgül Göktürk - 250541094
 
 ## Özellikler ve durum
 
