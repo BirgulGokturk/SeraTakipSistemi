@@ -494,3 +494,7 @@ appsettings.Local.json
 # Kurulum (setup) derleme çıktıları
 setup/yayin/
 setup/cikti/
+
+# Sera Asistani ayarlari ve ortam degiskeni dosyalari
+asistan.json
+.env
