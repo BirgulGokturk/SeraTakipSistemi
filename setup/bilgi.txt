@@ -1,0 +1,18 @@
+﻿Sera Takip Sistemi 1.0.0
+
+Seraların ekim, bakım, ortam ölçümü, hasat ve malzeme stoğu kayıtlarını tek yerden takip etmek için hazırlanmış bir masaüstü uygulamasıdır.
+
+Kurulum hakkında
+• Uygulama yalnızca sizin Windows hesabınız için kurulur; yönetici izni gerekmez.
+• .NET çalışma zamanı kurulumla birlikte gelir; ayrıca bir şey indirmeniz gerekmez.
+• Veritabanı ilk açılışta %LOCALAPPDATA%\SeraTakip klasöründe örnek verilerle oluşturulur. Uygulamayı kaldırdığınızda bu klasör silinmez.
+
+Sera Asistanı (yapay zeka)
+• Sera Asistanı ekranı Google Gemini API ile çalışır ve internet bağlantısı ister.
+• Kullanmak için Google AI Studio'dan ücretsiz bir API anahtarı alıp uygulamadaki Ayarlar penceresine girmeniz yeterlidir.
+• Anahtar bu bilgisayarda, Windows hesabınıza özel olarak şifrelenip saklanır.
+
+Not: Bu kurulum DevExpress bileşenlerinin deneme (değerlendirme) sürümüyle derlenmiştir; yalnızca ders projesinin değerlendirilmesi amacıyla hazırlanmıştır.
+
+Proje: https://github.com/BirgulGokturk/SeraTakipSistemi
+Geliştiren: Birgül GÖKTÜRK – 250541094

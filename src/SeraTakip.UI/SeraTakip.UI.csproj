@@ -15,6 +15,16 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SeraTakip</AssemblyName>
+    <ApplicationIcon>seratakip.ico</ApplicationIcon>
+    <Product>Sera Takip Sistemi</Product>
+    <AssemblyTitle>Sera Ekim ve Bakım Takip Sistemi</AssemblyTitle>
+    <Description>Sera ekim, bakım, ortam ölçümü, hasat ve stok takibi için masaüstü uygulaması</Description>
+    <Authors>Birgül GÖKTÜRK</Authors>
+    <Copyright>© 2026 Birgül GÖKTÜRK</Copyright>
+    <Version>1.0.0</Version>
+    <!-- Yayında yalnızca Türkçe ve İngilizce kaynak dosyaları tutulur. -->
+    <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
   </PropertyGroup>
 
 </Project>

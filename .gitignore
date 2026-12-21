@@ -490,3 +490,7 @@ $RECYCLE.BIN/
 appsettings.Local.json
 *.secrets.json
 
+
+# Kurulum (setup) derleme çıktıları
+setup/yayin/
+setup/cikti/
