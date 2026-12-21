@@ -91,7 +91,8 @@ public partial class AnaForm : FluentDesignForm
         gorunum.Item.Hovered.BackColor = YesilTema.Renk("#2B732F");
         gorunum.Item.Pressed.ForeColor = Color.White;
         gorunum.Item.Pressed.BackColor = YesilTema.Renk("#3B8C40");
-        gorunum.Item.Pressed.Font = new Font("Segoe UI Semibold", 10f);
+        // Seçili öğe yalnızca zemin rengiyle ayrılır; yazı tipi değişmez ki menü yazıları büyüyüp küçülmesin.
+        gorunum.Item.Pressed.Font = gorunum.Item.Normal.Font;
 
         MenuIkonu(aceGostergePaneli, Ikonlar.GostergePaneli);
         MenuIkonu(aceRaporlar, Ikonlar.Rapor);

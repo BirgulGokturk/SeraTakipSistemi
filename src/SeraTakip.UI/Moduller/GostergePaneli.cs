@@ -68,14 +68,15 @@ internal sealed class GostergePaneli : ModulKontrolu
         _hasatKarti = Kutucuk("Bu ayki hasat", Ikonlar.Hasat, ModulAnahtari.Hasatlar, "Bu ay");
         _ortamKarti = Kutucuk("Ortam uyarısı", Ikonlar.Sicaklik, ModulAnahtari.OrtamOlcumleri, null);
 
-        var kutucuklar = new TableLayoutPanel { Dock = DockStyle.Top, Height = Px(124), ColumnCount = 6, RowCount = 1, BackColor = YesilTema.Zemin, Padding = Bosluk(0, 0, 0, 14) };
+        // Panel sabit ölçülü bir tuval üzerine yerleşir: pencere büyüse de küçülse de kutucuklar,
+        // tablolar ve yazılar aynı boyutta kalır. Pencere geniş ise tuval ortalanır, dar ise kaydırma çubuğu çıkar.
+        var tuval = new Panel { BackColor = YesilTema.Zemin, Location = Point.Empty, Size = new Size(Px(TuvalGenisligi), Px(TuvalYuksekligi)) };
+
         OzetKarti[] kartlar = [_ekimKarti, _bugunKarti, _gecikenKarti, _stokKarti, _hasatKarti, _ortamKarti];
         for (int i = 0; i < kartlar.Length; i++)
         {
-            kutucuklar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f / kartlar.Length));
-            kartlar[i].Dock = DockStyle.Fill;
-            kartlar[i].Margin = i == kartlar.Length - 1 ? new Padding(0) : Bosluk(0, 0, 12, 0);
-            kutucuklar.Controls.Add(kartlar[i], i, 0);
+            kartlar[i].Bounds = Alan(i * (KutucukGenisligi + Aralik), 0, KutucukGenisligi, KutucukYuksekligi);
+            tuval.Controls.Add(kartlar[i]);
         }
 
         // --- 2. satır: bekleyen işler + grafik ---
@@ -113,22 +114,50 @@ internal sealed class GostergePaneli : ModulKontrolu
         var hasatKarti = new KartPanel("Yaklaşan hasatlar", $"Tahmini hasadı {GostergePaneliServisi.YaklasanHasatGunu} gün içinde olan ekimler");
         hasatKarti.Icerik.Controls.Add(_hasatTablosu);
 
-        var izgara = new TableLayoutPanel { ColumnCount = 2, RowCount = 2, BackColor = YesilTema.Zemin };
-        izgara.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 54));
-        izgara.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 46));
-        izgara.RowStyles.Add(new RowStyle(SizeType.Percent, 52));
-        izgara.RowStyles.Add(new RowStyle(SizeType.Percent, 48));
-        Yerlestir(izgara, _islerKarti, 0, 0, Bosluk(0, 0, 7, 7));
-        Yerlestir(izgara, grafikKarti, 1, 0, Bosluk(7, 0, 0, 7));
-        Yerlestir(izgara, seraKarti, 0, 1, Bosluk(0, 7, 7, 0));
-        Yerlestir(izgara, hasatKarti, 1, 1, Bosluk(7, 7, 0, 0));
+        // 2 x 2 kart: solda işler ve sera durumu, sağda grafik ve hasatlar
+        const int satir1 = KutucukYuksekligi + Aralik;
+        const int satir2 = satir1 + UstKartYuksekligi + Aralik;
+        const int sagSutun = SolSutunGenisligi + Aralik;
+        const int sagSutunGenisligi = TuvalGenisligi - sagSutun;
+        _islerKarti.Bounds = Alan(0, satir1, SolSutunGenisligi, UstKartYuksekligi);
+        grafikKarti.Bounds = Alan(sagSutun, satir1, sagSutunGenisligi, UstKartYuksekligi);
+        seraKarti.Bounds = Alan(0, satir2, SolSutunGenisligi, AltKartYuksekligi);
+        hasatKarti.Bounds = Alan(sagSutun, satir2, sagSutunGenisligi, AltKartYuksekligi);
+        foreach (var kart in new Control[] { _islerKarti, grafikKarti, seraKarti, hasatKarti })
+        {
+            kart.Margin = new Padding(0);
+            tuval.Controls.Add(kart);
+        }
 
-        var govde = new Panel { BackColor = YesilTema.Zemin, AutoScroll = true, AutoScrollMinSize = new Size(Px(1040), Px(640)) };
-        izgara.Dock = DockStyle.Fill;
-        govde.Controls.Add(izgara);
-        govde.Controls.Add(kutucuklar);
-
+        var govde = new Panel { BackColor = YesilTema.Zemin, AutoScroll = true };
+        govde.Controls.Add(tuval);
         IcerikEkle(govde);
+    }
+
+    // Tuvalin ölçüleri (100% ekran ölçeğinde piksel). 125% ölçekli 1920x1080 ekranda tam ekran
+    // açıldığında kaydırmadan sığar; daha küçük pencerelerde kaydırma çubuğu çıkar.
+    private const int TuvalGenisligi = 1212;
+    private const int KutucukGenisligi = 192;
+    private const int KutucukYuksekligi = 108;
+    private const int Aralik = 12;
+    private const int SolSutunGenisligi = 654;
+    private const int UstKartYuksekligi = 248;   // bekleyen işler tablosunda tam 4 satır görünür
+    private const int AltKartYuksekligi = 256;   // sera durumu tablosunda 3 sera (iki satırlık) görünür
+    private const int TuvalYuksekligi = KutucukYuksekligi + UstKartYuksekligi + AltKartYuksekligi + 2 * Aralik;
+
+    private static Rectangle Alan(int x, int y, int genislik, int yukseklik) =>
+        new(Px(x), Px(y), Px(genislik), Px(yukseklik));
+
+    /// <summary>
+    /// Tuval pencerede ortalansın diye yan boşluklar pencere genişliğine göre ayarlanır;
+    /// başlık satırı da tuvalle aynı hizada kalır. İçeriğin ölçüsü değişmez.
+    /// </summary>
+    protected override void OnSizeChanged(EventArgs e)
+    {
+        int yanBosluk = Math.Max(Px(24), (Width - Px(TuvalGenisligi) - SystemInformation.VerticalScrollBarWidth) / 2);
+        if (Padding.Left != yanBosluk)
+            Padding = new Padding(yanBosluk, Px(16), yanBosluk, Px(16));
+        base.OnSizeChanged(e);
     }
 
     public override void Yenile()
@@ -142,8 +171,6 @@ internal sealed class GostergePaneli : ModulKontrolu
             _islerTablosu.DataSource = _ozet.BekleyenIsler;
             _seraTablosu.DataSource = _ozet.SeraDurumlari;
             _hasatTablosu.DataSource = _ozet.YaklasanHasatlar;
-            Tablolar.SutunlariSigdir(_islerGorunumu);
-            Tablolar.SutunlariSigdir(_hasatGorunumu);
             _islerKarti.Aciklama = _ozet.BekleyenIsler.Count == 0
                 ? "Geciken ve bugün yapılması gereken bakımlar"
                 : $"{_ozet.BekleyenIsler.Count} iş bekliyor · bugün {_ozet.BugunTamamlananBakimSayisi} iş tamamlandı";
@@ -207,7 +234,7 @@ internal sealed class GostergePaneli : ModulKontrolu
             YesilTema.Ana);
 
         _ortamKarti.Guncelle(o.UyariVerenSeraSayisi.ToString(Turkce),
-            o.UyariVerenSeraSayisi > 0 ? "serada koşullar uygun değil" : "Tüm seralarda koşullar uygun",
+            o.UyariVerenSeraSayisi > 0 ? "serada koşullar uygun değil" : "Tüm seralar uygun",
             o.UyariVerenSeraSayisi > 0 ? YesilTema.Uyari : YesilTema.Basarili,
             o.UyariVerenSeraSayisi > 0 ? YesilTema.Uyari : YesilTema.Basarili);
     }
@@ -216,13 +243,14 @@ internal sealed class GostergePaneli : ModulKontrolu
 
     private void IslerTablosunuHazirla()
     {
+        // Sütun genişlikleri sabittir (toplamı tablonun genişliği); veriye göre değişmez.
         var tip = typeof(BekleyenIs);
-        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.PlanlananTarih), "Tarih", 90).DisplayFormat.FormatString = "dd.MM";
-        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.BakimTuru));
-        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.Bitki));
-        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.Sera));
-        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.Personel));
-        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.DurumMetni), "Durum", 120);
+        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.PlanlananTarih), "Tarih", 62).DisplayFormat.FormatString = "dd.MM";
+        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.BakimTuru), genislik: 108);
+        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.Bitki), genislik: 88);
+        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.Sera), genislik: 142);
+        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.Personel), genislik: 108);
+        Tablolar.KolonEkle(_islerGorunumu, tip, nameof(BekleyenIs.DurumMetni), "Durum", 114);
 
         _islerGorunumu.CustomDrawCell += (_, e) =>
         {
@@ -262,8 +290,9 @@ internal sealed class GostergePaneli : ModulKontrolu
 
         try
         {
-            new BakimKaydiServisi().Tamamla(is_.BakimKaydiId);
-            BildirimGonder($"{is_.BakimTuru} ({is_.Bitki} – {is_.Sera}) yapıldı olarak işaretlendi.");
+            string? stokNotu = new BakimKaydiServisi().Tamamla(is_.BakimKaydiId);
+            BildirimGonder($"{is_.BakimTuru} ({is_.Bitki} – {is_.Sera}) yapıldı olarak işaretlendi." +
+                           (stokNotu is null ? string.Empty : " " + stokNotu));
             VeriDegistiBildir();
             Yenile();
         }
@@ -281,7 +310,8 @@ internal sealed class GostergePaneli : ModulKontrolu
 
     private static ChartControl GrafikOlustur()
     {
-        var grafik = new ChartControl { Dock = DockStyle.Fill, BackColor = YesilTema.Kart };
+        // Uyarlanır yerleşim kapalı: grafik öğeleri (gösterge, eksen yazıları) boyuta göre gizlenip küçülmez.
+        var grafik = new ChartControl { Dock = DockStyle.Fill, BackColor = YesilTema.Kart, AutoLayout = false };
         grafik.BorderOptions.Visibility = DefaultBoolean.False;
         grafik.Legend.Visibility = DefaultBoolean.True;
         grafik.Legend.AlignmentHorizontal = LegendAlignmentHorizontal.Center;
@@ -344,20 +374,28 @@ internal sealed class GostergePaneli : ModulKontrolu
     private void SeraTablosunuHazirla()
     {
         var tip = typeof(SeraDurumu);
-        var seraAdi = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.SeraAdi), genislik: 110);
-        var bitkiler = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Bitkiler), genislik: 100);
-        Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Sicaklik), "Sıcaklık", 70).DisplayFormat.FormatString = "0.0 °C";
-        Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Nem), "Nem", 55).DisplayFormat.FormatString = "'%'0";
-        Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.SonOlcumZamani), "Ölçüm", 100).DisplayFormat.FormatString = "dd.MM HH:mm";
-        var degerlendirme = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Degerlendirme), genislik: 300);
+        var seraAdi = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.SeraAdi), genislik: 138);
+        var bitkiler = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Bitkiler), genislik: 112);
+        Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Sicaklik), "Sıcaklık", 64).DisplayFormat.FormatString = "0.0 °C";
+        Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Nem), "Nem", 46).DisplayFormat.FormatString = "'%'0";
+        var olcum = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.SonOlcumZamani), "Ölçüm", 62);
+        var degerlendirme = Tablolar.KolonEkle(_seraGorunumu, tip, nameof(SeraDurumu.Degerlendirme), genislik: 200);
 
-        // Uzun metinler satıra sığmazsa kesilmek yerine alt satıra kayar.
+        // Ölçüm zamanı kısa gösterilir: bugünse yalnızca saat, değilse gün ve ay.
+        _seraGorunumu.CustomColumnDisplayText += (_, e) =>
+        {
+            if (e.Column == olcum && e.Value is DateTime zaman)
+                e.DisplayText = zaman.Date == DateTime.Today ? zaman.ToString("HH:mm") : zaman.ToString("dd.MM");
+        };
+
+        // Satırlar sabit yükseklikte (iki satır yazı sığar); uzun metinler alt satıra kayar, tablo veriye göre uzayıp kısalmaz.
         var cokSatirli = new RepositoryItemMemoEdit { WordWrap = true };
         _seraTablosu.RepositoryItems.Add(cokSatirli);
         seraAdi.ColumnEdit = cokSatirli;
         bitkiler.ColumnEdit = cokSatirli;
         degerlendirme.ColumnEdit = cokSatirli;
-        _seraGorunumu.OptionsView.RowAutoHeight = true;
+        _seraGorunumu.OptionsView.RowAutoHeight = false;
+        _seraGorunumu.RowHeight = Px(48);
         _seraGorunumu.Appearance.Row.TextOptions.VAlignment = VertAlignment.Top;
 
         _seraGorunumu.RowCellStyle += (_, e) =>
@@ -377,10 +415,10 @@ internal sealed class GostergePaneli : ModulKontrolu
     private void HasatTablosunuHazirla()
     {
         var tip = typeof(YaklasanHasat);
-        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.Bitki));
-        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.Sera));
-        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.TahminiHasatTarihi), "Tarih", 90);
-        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.KalanMetni), "Kalan", 110);
+        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.Bitki), genislik: 104);
+        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.Sera), genislik: 168);
+        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.TahminiHasatTarihi), "Tarih", 100);
+        Tablolar.KolonEkle(_hasatGorunumu, tip, nameof(YaklasanHasat.KalanMetni), "Kalan", 136);
 
         _hasatGorunumu.CustomDrawCell += (_, e) =>
         {
@@ -400,10 +438,4 @@ internal sealed class GostergePaneli : ModulKontrolu
         };
     }
 
-    private static void Yerlestir(TableLayoutPanel izgara, Control kontrol, int sutun, int satir, Padding bosluk)
-    {
-        kontrol.Dock = DockStyle.Fill;
-        kontrol.Margin = bosluk;
-        izgara.Controls.Add(kontrol, sutun, satir);
-    }
 }

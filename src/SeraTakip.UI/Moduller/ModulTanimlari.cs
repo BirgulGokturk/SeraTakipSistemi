@@ -220,8 +220,8 @@ internal static class ModulTanimlari
         [
             new("Yapıldı olarak işaretle", Ikonlar.Tamamla, b => b.Durum == BakimDurumu.Planlandi, (b, _) =>
             {
-                new BakimKaydiServisi().Tamamla(b.Id);
-                return "Bakım yapıldı olarak işaretlendi.";
+                string? stokNotu = new BakimKaydiServisi().Tamamla(b.Id);
+                return stokNotu is null ? "Bakım yapıldı olarak işaretlendi." : $"Bakım yapıldı olarak işaretlendi. {stokNotu}";
             })
         ],
         AlanDegistiginde = (bakim, alan) =>

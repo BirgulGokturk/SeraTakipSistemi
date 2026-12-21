@@ -684,7 +684,8 @@ internal sealed class KayitModulu<T> : ModulKontrolu where T : BaseEntity, new()
 
             _degisti = false;
             HatalariGizle();
-            BildirimGonder(yeni ? $"Yeni {_tanim.TekilAd} eklendi." : "Değişiklikler kaydedildi.");
+            string mesaj = yeni ? $"Yeni {_tanim.TekilAd} eklendi." : "Değişiklikler kaydedildi.";
+            BildirimGonder(_servis.SonKayitNotu is null ? mesaj : $"{mesaj} {_servis.SonKayitNotu}");
             VeriDegistiBildir();
 
             if (listeyiYenile)

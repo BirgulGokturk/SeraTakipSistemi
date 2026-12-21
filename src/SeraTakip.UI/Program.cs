@@ -28,17 +28,12 @@ internal static class Program
         Application.ThreadException += (_, e) =>
             XtraMessageBox.Show(e.Exception.Message, "Beklenmeyen hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
-        try
-        {
-            VeritabaniServisi.Hazirla();
-        }
-        catch (Exception ex)
-        {
-            XtraMessageBox.Show($"Veritabanı hazırlanamadı:{Environment.NewLine}{ex.Message}",
-                "Sera Takip", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return;
-        }
-
-        Application.Run(new AnaForm());
+        // Önce karşılama ekranı açılır; veritabanı orada arka planda hazırlanır.
+        // "Uygulamaya giriş" seçilince ana pencere uygulamanın ana formu olur ve karşılama ekranı kapanır.
+        // Karşılama ekranında "Çıkış" seçilirse uygulama sona erer.
+        var karsilama = new KarsilamaFormu();
+        var baglam = new ApplicationContext(karsilama);
+        karsilama.AnaPencereAcildi += (_, anaPencere) => baglam.MainForm = anaPencere;
+        Application.Run(baglam);
     }
 }

@@ -23,6 +23,9 @@ public class EfRepository<T> : IRepository<T> where T : BaseEntity
         _contextOlustur = contextOlustur;
     }
 
+    /// <summary>Alt sınıfların kendi işlemleri için yeni bir veritabanı bağlamı (DbContext) açar.</summary>
+    protected SeraTakipDbContext ContextOlustur() => _contextOlustur();
+
     public List<T> Listele(params Expression<Func<T, object?>>[] iliskiler) => Sorgula(null, iliskiler);
 
     public List<T> Filtrele(Expression<Func<T, bool>> kosul, params Expression<Func<T, object?>>[] iliskiler)

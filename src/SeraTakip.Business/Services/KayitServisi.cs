@@ -44,6 +44,7 @@ public class KayitServisi<T> where T : BaseEntity
     public virtual void Kaydet(T entity)
     {
         ArgumentNullException.ThrowIfNull(entity);
+        SonKayitNotu = null;
 
         var hatalar = entity.Dogrula();
         if (hatalar.Count > 0)
@@ -51,15 +52,29 @@ public class KayitServisi<T> where T : BaseEntity
 
         try
         {
-            if (entity.Id == 0)
-                Repository.Ekle(entity);
-            else
-                Repository.Guncelle(entity);
+            Yaz(entity);
         }
         catch (DbUpdateException ex)
         {
             throw new IsKuraliException("Kayıt kaydedilemedi. Aynı ada sahip başka bir kayıt olabilir.", ex);
         }
+    }
+
+    /// <summary>
+    /// Kaydetme sonrasında kullanıcıya gösterilecek ek bilgi (ör. stoktan düşülen miktar). Yoksa null.
+    /// </summary>
+    public string? SonKayitNotu { get; protected set; }
+
+    /// <summary>
+    /// Doğrulanmış nesneyi veritabanına yazar: yeni ise ekler, değilse günceller.
+    /// Kayıtla birlikte başka tabloları da güncellemesi gereken servisler bu metodu ezer (override).
+    /// </summary>
+    protected virtual void Yaz(T entity)
+    {
+        if (entity.Id == 0)
+            Repository.Ekle(entity);
+        else
+            Repository.Guncelle(entity);
     }
 
     /// <exception cref="IsKuraliException">Kayda bağlı başka kayıtlar olduğunda.</exception>

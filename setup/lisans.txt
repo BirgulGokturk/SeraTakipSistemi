@@ -1,0 +1,17 @@
+﻿SERA TAKİP SİSTEMİ – KULLANIM KOŞULLARI
+
+Sera Ekim ve Bakım Takip Sistemi, Fırat Üniversitesi Teknoloji Fakültesi Yazılım Mühendisliği Bölümü YMH219 Nesne Tabanlı Programlama dersi dönem projesi olarak Birgül GÖKTÜRK (250541094) tarafından geliştirilmiştir.
+
+1. Kullanım amacı
+Bu yazılım eğitim ve ders projesinin değerlendirilmesi amacıyla hazırlanmıştır. Kişisel ve eğitim amaçlı olarak ücretsiz kullanılabilir. Ticari amaçla kullanılamaz ve satılamaz.
+
+2. Garanti
+Yazılım "olduğu gibi" sunulur. Yazılımın kullanımından doğabilecek veri kaybı ya da başka zararlardan geliştirici sorumlu tutulamaz. Önemli kayıtlarınızın yedeğini almanız önerilir.
+
+3. Veriler
+Girdiğiniz kayıtlar yalnızca bu bilgisayarda, %LOCALAPPDATA%\SeraTakip\seratakip.db dosyasında saklanır. Uygulama bu kayıtları herhangi bir sunucuya göndermez. Sera Asistanı ekranını kullandığınızda, sorunuz ve seralarınızın özet bilgileri yanıt üretilmesi için Google Gemini hizmetine gönderilir; gönderilecek bilgiler uygulama içinden görülebilir.
+
+4. Üçüncü taraf bileşenler
+Uygulama Microsoft .NET, Entity Framework Core ve SQLite gibi açık kaynak bileşenlerle, ayrıca Developer Express Inc.'e ait DevExpress WinForms bileşenleriyle geliştirilmiştir. DevExpress bileşenleri ticari lisanslıdır; bu kurulum, bileşenlerin deneme (değerlendirme) sürümüyle derlenmiştir ve yalnızca ders projesinin değerlendirilmesi amacıyla sunulmaktadır. Bu bileşenlerin hakları sahiplerine aittir.
+
+Kuruluma devam ederek bu koşulları kabul etmiş olursunuz.

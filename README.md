@@ -7,23 +7,29 @@ Seraların, ekimlerin, bakım işlemlerinin (sulama, gübreleme, ilaçlama, buda
 
 📄 **Proje raporu:** [docs/Proje_Raporu.pdf](docs/Proje_Raporu.pdf) ([Word](docs/Proje_Raporu.docx))
 
-![Gösterge paneli](docs/ekran-goruntuleri/gosterge-paneli.png)
+💾 **Kurulum dosyası (setup.exe):** [Releases → SeraTakip-Kurulum-1.0.0.exe](https://github.com/BirgulGokturk/SeraTakipSistemi/releases/latest)
+
+| Açılış ekranı | Gösterge paneli |
+|---|---|
+| ![Açılış ekranı](docs/ekran-goruntuleri/karsilama.png) | ![Gösterge paneli](docs/ekran-goruntuleri/gosterge-paneli.png) |
 
 ## Özellikler
 
 - [x] Katmanlı mimari (Entities, DataAccess, Business, UI)
 - [x] SQLite veritabanı, EF Core migration ve ilk açılışta otomatik oluşturulan örnek veriler
 - [x] Sera temasına uygun yeşil arayüz: sol menü, ekran başlıkları, kartlara ayrılmış alanlar, durum çubuğu
-- [x] Gösterge paneli: özet kutucukları, bugünün işleri (tek tıkla "Yapıldı"), sıcaklık/nem grafiği, sera durumu ve yaklaşan hasatlar
+- [x] Açılış (karşılama) ekranı: veritabanını arka planda hazırlar, günün kısa özetini gösterir; "Uygulamaya giriş" ve "Çıkış" düğmeleri
+- [x] Gösterge paneli (sabit ölçülü düzen, pencere boyutuyla esnemez): özet kutucukları, bugünün işleri (tek tıkla "Yapıldı"), sıcaklık/nem grafiği, sera durumu ve yaklaşan hasatlar
 - [x] 9 tablo için liste + form ekranları: ekle / güncelle / sil, gruplu ve zorunlu alanları işaretli formlar, hızlı filtreler, arama
 - [x] Kaydedilmemiş değişiklik uyarısı, form içinde hata mesajları, klavye kısayolları (Ctrl+N, Ctrl+S, Esc, Delete, F5)
+- [x] Bakım "yapıldı" olarak kaydedilince kullanılan malzemenin stoktan otomatik düşülmesi (stok yetmezse uyarı; geri alınınca iade)
 - [x] Gecikmiş bakımların, kritik stokların ve uygun olmayan ortam koşullarının renkli etiketlerle vurgulanması
 - [x] Excel'e aktarma ve yazdırma önizlemesi
 - [x] Bakım takvimi (SchedulerControl): aylık / haftalık / liste görünümü, sürükle-bırak ile tarih değiştirme, takvimden bakım planlama ve "yapıldı" işaretleme
 - [x] Raporlar ve analiz: dönem seçimi, hasat ve bakım durumu grafikleri, özet göstergeler
 - [x] Yazdırılabilir raporlar (XtraReports): bakım, hasat ve stok raporu; önizleme, yazdırma, PDF olarak kaydetme ([örnek çıktılar](docs/ornek-ciktilar))
 - [x] Yapay zekâ destekli **Sera Asistanı** (Google Gemini API): kayıtlar hakkında Türkçe soru-cevap ve günlük özet
-- [x] Inno Setup ile Türkçe kurulum sihirbazı (setup.exe)
+- [x] Inno Setup ile Türkçe kurulum sihirbazı (setup.exe): lisans ve bilgi sayfaları, kısayollar, kaldırıcı
 
 | Bakım takvimi | Sera Asistanı |
 |---|---|
@@ -56,7 +62,7 @@ Seraların, ekimlerin, bakım işlemlerinin (sulama, gübreleme, ilaçlama, buda
 ## Çalıştırma
 
 1. Repoyu klonlayın.
-2. `SeraTakip.slnx` dosyasını Visual Studio 2026 ile açın.
+2. `SeraTakip.slnx` dosyasını Visual Studio 2026 ile açın (**File → Open → Project/Solution**). Klasörü "Open Folder" ile açmayın; o görünümde F5 uygulamayı yanlış başlatır ve uygulama hemen kapanır.
 3. Çözüm Gezgini'nde **SeraTakip.UI** projesine sağ tıklayıp **Set as Startup Project** seçin ve **F5** ile çalıştırın.
 
 Uygulama ilk açılışta veritabanını kendisi oluşturur ve örnek verileri ekler. Örnek verilerin tarihleri ilk açılış gününe göre hesaplanır.
@@ -73,14 +79,17 @@ Asistana her soruyla birlikte gönderilen kayıt özeti, ekrandaki **Gönderilen
 
 ## Kurulum dosyası (setup.exe)
 
-Kurulum dosyası repoda bulunmaz; kaynak koddan tek komutla üretilir (Inno Setup 6 gerekir: `winget install JRSoftware.InnoSetup`):
+Hazır kurulum dosyası **[Releases](https://github.com/BirgulGokturk/SeraTakipSistemi/releases/latest)** bölümündedir: `SeraTakip-Kurulum-1.0.0.exe` dosyasını indirip çalıştırmanız yeterlidir (.NET ayrıca kurulmaz).
+Dosya 100 MB'a yakın olduğu için repoya değil, release'e eklenmiştir.
+
+Kaynak koddan yeniden üretmek için (Inno Setup 6 gerekir: `winget install JRSoftware.InnoSetup`):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup\derle.ps1
 ```
 
 Betik uygulamayı .NET çalışma zamanıyla birlikte (self-contained, win-x64) yayımlar ve `setup\cikti\SeraTakip-Kurulum-1.0.0.exe` dosyasını oluşturur.
-Kurulum yönetici izni istemez, uygulamayı kullanıcının program klasörüne kurar ve Windows'un "Uygulamalar" listesinden kaldırılabilir.
+Kurulum sihirbazı sırasıyla karşılama, lisans koşulları, bilgiler, kurulum klasörü, masaüstü kısayolu ve özet sayfalarını gösterir. Kurulum yönetici izni istemez, uygulamayı kullanıcının program klasörüne kurar ve Windows'un "Uygulamalar" listesinden kaldırılabilir.
 Kurulum adımlarının ekran görüntüleri [proje raporunun](docs/Proje_Raporu.pdf) 5. bölümündedir.
 
 > Not: Proje DevExpress'in deneme (değerlendirme) sürümüyle geliştirilmiştir. Bu nedenle PDF raporlarda değerlendirme filigranı görünür ve derlenen kurulum dosyası yalnızca ders kapsamında tanıtım amaçlıdır.
@@ -97,10 +106,10 @@ SeraTakip.slnx
 │   └── SeraTakip.UI           DevExpress WinForms arayüzü
 │       ├── Tema               Yeşil renk paleti, ikonlar, Türkçe DevExpress metinleri
 │       ├── Kontroller         Kart, özet kutucuğu, tablo, sohbet akışı ve düğme yardımcıları
-│       ├── Forms              Asistan ayarları ve gönderilen veriler pencereleri
+│       ├── Forms              Açılış ekranı, ana pencere, asistan ayarları ve gönderilen veriler pencereleri
 │       ├── Moduller           Gösterge paneli, bakım takvimi, raporlar, Sera Asistanı ve tanımdan üretilen liste + form ekranları
 │       └── Yazdirma           Ortak rapor şablonu (XtraReport) ve rapor tanımları
-├── setup/                     Inno Setup betiği, kurulum görselleri, derle.ps1
+├── setup/                     Inno Setup betiği, lisans ve bilgi metinleri, kurulum görselleri, derle.ps1
 └── docs/                      Proje raporu, veritabanı tasarımı, diyagramlar, ekran görüntüleri, örnek PDF çıktılar
 ```
 
@@ -127,10 +136,11 @@ Migration'lar uygulama açılırken otomatik uygulanır.
 
 | Kavram | Projedeki karşılığı |
 |---|---|
-| Kalıtım | `BaseEntity` → `AdliEntity` → `Sera`, `BitkiTuru`, `BakimTuru`, `Malzeme` |
+| Kalıtım | `BaseEntity` → `AdliEntity` → `Sera`, `BitkiTuru`, `BakimTuru`, `Malzeme`; `BakimKaydiRepository` → `EfRepository<BakimKaydi>` |
 | Soyut sınıf, şablon metot | `BaseEntity.Dogrula()` akışı sabittir; kurallar alt sınıflardaki `DogrulamaKurallariniUygula()` içinde yazılır |
 | Çok biçimlilik | Her tablo sınıfı `DogrulamaKurallariniUygula()`'yı, her servis `Iliskiler`'i kendine göre ezer (override) |
-| Arayüz | `IDogrulanabilir`, `IRepository<T>`, `IYapayZekaIstemcisi` |
+| Şablon metot (iş katmanı) | `KayitServisi<T>.Kaydet()` doğrular, sonra korumalı `Yaz()`'ı çağırır; `BakimKaydiServisi.Yaz()` bunu ezerek bakımı ve malzeme stoğunu tek işlemde (transaction) yazar |
+| Arayüz | `IDogrulanabilir`, `IRepository<T>`, `IBakimKaydiRepository`, `IYapayZekaIstemcisi` |
 | Generic yapılar | `IRepository<T>`, `EfRepository<T>`, `KayitServisi<T>` |
 | Kapsülleme | `Ad`/`AdSoyad` boşlukları kırparak saklanır; `Malzeme.StokDus()` stoğun eksiye düşmesini, `BakimKaydi.Tamamla()` iptal edilmiş bakımın tamamlanmasını engeller; API anahtarı yalnızca `AsistanAyarlari` içinde şifreli tutulur |
 | İstisna yönetimi | `GecersizVeriException`, `IsKuraliException`, `YapayZekaException`; arayüzde `try/catch` ve genel hata yakalayıcı |
@@ -141,7 +151,7 @@ Migration'lar uygulama açılırken otomatik uygulanır.
 | Kalıtım (raporlarda) | `TabloRaporu : XtraReport` tek bir şablondur; bakım, hasat ve stok raporları `RaporTanimlari` içinde yalnızca sütun ve gruplama tanımlarıyla üretilir |
 | Kayıt türleri (record) | `RaporDonemi`, `HasatKaydi`, `BakimDurumSatiri`, `RaporSutunu`: değişmez veri taşıyıcıları |
 | Olaylar (event) | `ModulKontrolu.Bildirim`, `VeriDegisti`, `GitIstegi`: ekranlar birbirini bilmeden ana pencere üzerinden haberleşir |
-| Asenkron programlama | `SoruSorAsync`, `GunlukOzetAsync`; `CancellationToken` ile "Durdur" |
+| Asenkron programlama | `SoruSorAsync`, `GunlukOzetAsync`; `CancellationToken` ile "Durdur"; açılış ekranı veritabanını `Task.Run` ile arka planda hazırlar |
 
 Sınıf, kullanım durumu, etkinlik, sıralama ve etkileşim diyagramları proje raporunun 2.5 bölümündedir.
 
