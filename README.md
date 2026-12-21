@@ -158,4 +158,4 @@ Sınıf, kullanım durumu, etkinlik, sıralama ve etkileşim diyagramları proje
 ## Yapay zekâ kullanımı
 
 - **Uygulama özelliği olarak:** Sera Asistanı, Google Gemini API ile çalışır. Asistan, soru sorulduğu andaki kayıtlardan oluşturulan özet üzerinden Türkçe yanıt verir; kayıt ekleyemez, değiştiremez ya da silemez.
-- **Geliştirme sürecinde:** Kod yazımı, hata ayıklama, diyagramlar, kurulum betikleri ve raporun düzenlenmesinde yardımcı olarak Claude (Anthropic) kullanılmıştır. Ayrıntılar proje raporunun 6.4 bölümündedir.
+- **Geliştirme sürecinde:** Kod yazımı, hata ayıklama, diyagramlar, kurulum betikleri ve raporun düzenlenmesinde yardımcı olarak Claude (Anthropic) kullanılmıştır. Bu kullanım proje raporunun önsözünde ve 6. bölümünde belirtilmiştir.
