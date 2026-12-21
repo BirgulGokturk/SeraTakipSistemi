@@ -3,7 +3,7 @@
 Nesne Tabanlı Programlama (YMH219) dersi dönem projesi.
 Seraların, ekimlerin, bakım işlemlerinin (sulama, gübreleme, ilaçlama, budama), ortam ölçümlerinin, hasatların ve malzeme stoklarının takibi için geliştirilen, yapay zekâ destekli Windows masaüstü uygulaması.
 
-**Hazırlayan:** Birgül GÖKTÜRK – 250541094
+**Hazırlayan:** Birgül Göktürk - 250541094
 
 📄 **Proje raporu:** [docs/Proje_Raporu.pdf](docs/Proje_Raporu.pdf) ([Word](docs/Proje_Raporu.docx))
 
