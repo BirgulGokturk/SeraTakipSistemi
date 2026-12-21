@@ -39,6 +39,13 @@ internal static class Ikonlar
     public static SvgImage Onceki => Hazir("arrows/prev");
     public static SvgImage Sonraki => Hazir("arrows/next");
     public static SvgImage Ac => Hazir("icon%20builder/actions_arrow2right");
+    public static SvgImage Gonder => Hazir("icon%20builder/actions_send");
+    public static SvgImage Anahtar => Hazir("icon%20builder/security_key");
+    public static SvgImage Fikir => Hazir("icon%20builder/business_idea");
+    public static SvgImage Ayarlar => Hazir("hybriddemoicons/bottompanel/hybriddemo_settings");
+    public static SvgImage Temizle => Hazir("icon%20builder/actions_clear");
+    public static SvgImage Durdur => Hazir("icon%20builder/security_stop");
+    public static SvgImage Belge => Hazir("icon%20builder/actions_comment");
 
     // Seraya özgü çizimler (32x32)
     public static SvgImage Sera => Ozel(nameof(Sera), """
@@ -63,6 +70,14 @@ internal static class Ikonlar
         <circle class="Green" cx="19.5" cy="12.5" r="3.5"/>
         <path class="Yellow" d="M3 15 H29 L26 29 H6 Z"/>
         <path class="White" d="M6.5 19 H25.5 V20.5 H6.5 Z M7.5 23.5 H24.5 V25 H7.5 Z"/>
+        """);
+
+    /// <summary>Sera Asistanı: yeşil konuşma balonu içinde yapay zekayı simgeleyen parıltı.</summary>
+    public static SvgImage Asistan => Ozel(nameof(Asistan), """
+        <path class="Green" d="M6 3 H26 A4 4 0 0 1 30 7 V20 A4 4 0 0 1 26 24 H13 L7 29.5 V24 H6 A4 4 0 0 1 2 20 V7 A4 4 0 0 1 6 3 Z"/>
+        <path class="White" d="M14 6.5 L15.6 11.4 L20.5 13 L15.6 14.6 L14 19.5 L12.4 14.6 L7.5 13 L12.4 11.4 Z"/>
+        <path class="White" d="M22.5 6 L23.3 8.2 L25.5 9 L23.3 9.8 L22.5 12 L21.7 9.8 L19.5 9 L21.7 8.2 Z"/>
+        <path class="White" d="M22 15 L22.6 16.6 L24.2 17.2 L22.6 17.8 L22 19.4 L21.4 17.8 L19.8 17.2 L21.4 16.6 Z"/>
         """);
 
     /// <summary>Uygulama simgesi: yeşil zemin üzerinde beyaz fide.</summary>

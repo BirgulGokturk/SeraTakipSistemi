@@ -18,6 +18,7 @@ internal static class ModulTanimlari
     {
         ModulAnahtari.GostergePaneli => new GostergePaneli(),
         ModulAnahtari.Raporlar => new Raporlar(),
+        ModulAnahtari.SeraAsistani => new SeraAsistani(),
         ModulAnahtari.Seralar => new KayitModulu<Sera>(Seralar()),
         ModulAnahtari.Ekimler => new KayitModulu<Ekim>(Ekimler()),
         ModulAnahtari.Hasatlar => new KayitModulu<Hasat>(Hasatlar()),

@@ -11,6 +11,7 @@ internal enum ModulAnahtari
 {
     GostergePaneli,
     Raporlar,
+    SeraAsistani,
     Seralar,
     Ekimler,
     Hasatlar,

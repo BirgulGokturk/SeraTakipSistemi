@@ -22,6 +22,7 @@ namespace SeraTakip.UI.Forms
             menu = new DevExpress.XtraBars.Navigation.AccordionControl();
             aceGostergePaneli = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             aceRaporlar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            aceSeraAsistani = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             aceUretim = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             aceSeralar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
             aceEkimler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
@@ -53,7 +54,7 @@ namespace SeraTakip.UI.Forms
             // menu
             //
             menu.Dock = System.Windows.Forms.DockStyle.Left;
-            menu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { aceGostergePaneli, aceRaporlar, aceUretim, aceBakim, aceTanimlar });
+            menu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { aceGostergePaneli, aceRaporlar, aceSeraAsistani, aceUretim, aceBakim, aceTanimlar });
             menu.Location = new System.Drawing.Point(0, 31);
             menu.Name = "menu";
             menu.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Touch;
@@ -73,6 +74,12 @@ namespace SeraTakip.UI.Forms
             aceRaporlar.Name = "aceRaporlar";
             aceRaporlar.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
             aceRaporlar.Text = "Raporlar";
+            //
+            // aceSeraAsistani
+            //
+            aceSeraAsistani.Name = "aceSeraAsistani";
+            aceSeraAsistani.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            aceSeraAsistani.Text = "Sera Asistanı";
             //
             // aceUretim
             //
@@ -196,6 +203,7 @@ namespace SeraTakip.UI.Forms
         private DevExpress.XtraBars.Navigation.AccordionControl menu;
         private DevExpress.XtraBars.Navigation.AccordionControlElement aceGostergePaneli;
         private DevExpress.XtraBars.Navigation.AccordionControlElement aceRaporlar;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement aceSeraAsistani;
         private DevExpress.XtraBars.Navigation.AccordionControlElement aceUretim;
         private DevExpress.XtraBars.Navigation.AccordionControlElement aceSeralar;
         private DevExpress.XtraBars.Navigation.AccordionControlElement aceEkimler;

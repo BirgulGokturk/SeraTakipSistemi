@@ -35,6 +35,7 @@ public partial class AnaForm : FluentDesignForm
         {
             [aceGostergePaneli] = ModulAnahtari.GostergePaneli,
             [aceRaporlar] = ModulAnahtari.Raporlar,
+            [aceSeraAsistani] = ModulAnahtari.SeraAsistani,
             [aceSeralar] = ModulAnahtari.Seralar,
             [aceEkimler] = ModulAnahtari.Ekimler,
             [aceHasatlar] = ModulAnahtari.Hasatlar,
@@ -94,6 +95,7 @@ public partial class AnaForm : FluentDesignForm
 
         MenuIkonu(aceGostergePaneli, Ikonlar.GostergePaneli);
         MenuIkonu(aceRaporlar, Ikonlar.Rapor);
+        MenuIkonu(aceSeraAsistani, Ikonlar.Asistan);
         MenuIkonu(aceSeralar, Ikonlar.Sera);
         MenuIkonu(aceEkimler, Ikonlar.Fide);
         MenuIkonu(aceHasatlar, Ikonlar.Hasat);
@@ -109,6 +111,7 @@ public partial class AnaForm : FluentDesignForm
         aceBakimPlani.Hint = "Planlanan, yapılan ve geciken bakımlar";
         aceBakimTakvimi.Hint = "Bakımları ay ya da hafta görünümünde görün, sürükleyerek taşıyın";
         aceRaporlar.Hint = "Grafikler, yazdırılabilir raporlar ve PDF";
+        aceSeraAsistani.Hint = "Yapay zekaya seralarınızla ilgili soru sorun, günün özetini alın";
     }
 
     /// <summary>Menü ikonları koyu zemin üzerinde okunsun diye beyaza boyanır.</summary>
